@@ -1,0 +1,119 @@
+name: 24/7 SEA Portal Availability Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      allow_tls_fallback:
+        description: 'Retry with unverified TLS if strict CA chain check fails'
+        required: false
+        default: false
+        type: boolean
+  repository_dispatch:
+    types: [run-monitor]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sea-portal-monitor
+  cancel-in-progress: false
+
+jobs:
+  probe-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      ALLOW_TLS_FALLBACK: ${{ inputs.allow_tls_fallback == true && 'true' || 'false' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Configure Git bot identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Wave 0 — Full 15-portal check (45s timeout, 2m fallback) & publish
+        id: wave0
+        run: |
+          ARGS=(--timeout 45 --fallback-timeout 120 --fallback-wait 120 --retry-stage initial --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
+          if [ "$ALLOW_TLS_FALLBACK" = "true" ]; then
+            ARGS+=(--allow-tls-fallback)
+          fi
+          python monitor.py "${ARGS[@]}"
+
+          git add latest_status.csv history.csv
+          if ! git diff --staged --quiet; then
+            IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
+            git commit -m "[skip ci] chore(monitor): initial sweep (${IST_NOW})"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              sleep 2
+            done
+          fi
+
+      - name: Wave 1 — Retry unreachable sites after 5 mins (+5m)
+        id: wave1
+        if: steps.wave0.outputs.needs_down_retry == 'true'
+        run: |
+          echo "${{ steps.wave0.outputs.down_count }} portal(s) did not open after 2m fallback. Waiting 5 minutes before retry_5m..."
+          sleep 300
+
+          ARGS=(--timeout 120 --fallback-timeout 0 --retry-csv latest_status.csv --retry-statuses INACTIVE --retry-stage retry_5m --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
+          if [ "$ALLOW_TLS_FALLBACK" = "true" ]; then
+            ARGS+=(--allow-tls-fallback)
+          fi
+          python monitor.py "${ARGS[@]}"
+
+          git add latest_status.csv history.csv
+          if ! git diff --staged --quiet; then
+            IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
+            git commit -m "[skip ci] chore(monitor): down retry +5m (${IST_NOW})"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              sleep 2
+            done
+          fi
+
+      - name: Wave 2 — Final retry after 10 mins (+10m) to confirm Completely Down
+        id: wave2
+        if: steps.wave1.outputs.needs_down_retry == 'true'
+        run: |
+          echo "${{ steps.wave1.outputs.down_count }} portal(s) still unreachable. Waiting 10 minutes before final retry_10m..."
+          sleep 600
+
+          ARGS=(--timeout 120 --fallback-timeout 0 --retry-csv latest_status.csv --retry-statuses INACTIVE --retry-stage retry_10m --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
+          if [ "$ALLOW_TLS_FALLBACK" = "true" ]; then
+            ARGS+=(--allow-tls-fallback)
+          fi
+          python monitor.py "${ARGS[@]}"
+
+          git add latest_status.csv history.csv
+          if ! git diff --staged --quiet; then
+            IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
+            git commit -m "[skip ci] chore(monitor): confirm completely down +10m (${IST_NOW})"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              sleep 2
+            done
+          fi

@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEA Gov Portal Monitor — PHL &amp; IDN Availability Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-elevated: #11182d;
+      --bg-card: #151f38;
+      --bg-hover: #1b2746;
+      --border: #263354;
+      --text: #e6ecf8;
+      --text-muted: #93a3c7;
+      --text-dim: #6f80a8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+
+      --active: #10b981;
+      --active-bg: rgba(16, 185, 129, 0.14);
+      --active-border: rgba(16, 185, 129, 0.42);
+
+      --maint: #f59e0b;
+      --maint-bg: rgba(245, 158, 11, 0.15);
+      --maint-border: rgba(245, 158, 11, 0.45);
+
+      --down: #f43f5e;
+      --down-bg: rgba(244, 63, 94, 0.15);
+      --down-border: rgba(244, 63, 94, 0.45);
+
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f6fc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f8faff;
+      --border: #dce4f2;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+
+      --active: #059669;
+      --active-bg: rgba(16, 185, 129, 0.12);
+      --active-border: rgba(5, 150, 105, 0.38);
+
+      --maint: #d97706;
+      --maint-bg: rgba(245, 158, 11, 0.12);
+      --maint-border: rgba(217, 119, 6, 0.4);
+
+      --down: #e11d48;
+      --down-bg: rgba(225, 29, 72, 0.11);
+      --down-border: rgba(225, 29, 72, 0.38);
+
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--active);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .policy-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .policy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .policy-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-info strong {
+      color: var(--text);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--border);
+    }
+
+    .kpi-card.kpi-active::before { background: var(--active); }
+    .kpi-card.kpi-maint::before { background: var(--maint); }
+    .kpi-card.kpi-down::before { background: var(--down); }
+    .kpi-card.kpi-accent::before { background: var(--accent); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .banner.visible {
+      display: block;
+    }
+
+    .banner.error {
+      border-left-color: var(--down);
+    }
+
+    .banner strong {
+      color: var(--text);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip[data-status="ACTIVE"].active {
+      background: var(--active-bg);
+      border-color: var(--active-border);
+      color: var(--active);
+    }
+
+    .chip[data-status="MAINTENANCE"].active {
+      background: var(--maint-bg);
+      border-color: var(--maint-border);
+      color: var(--maint);
+    }
+
+    .chip[data-status="INACTIVE"].active {
+      background: var(--down-bg);
+      border-color: var(--down-border);
+      color: var(--down);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+    }
+
+    thead th.sortable:hover {
+      color: var(--text);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr.row-ACTIVE { box-shadow: inset 3px 0 0 var(--active); }
+    tbody tr.row-MAINTENANCE {
+      box-shadow: inset 3px 0 0 var(--maint);
+      background: rgba(245, 158, 11, 0.04);
+    }
+    tbody tr.row-INACTIVE {
+      box-shadow: inset 3px 0 0 var(--down);
+      background: rgba(244, 63, 94, 0.05);
+    }
+
+    td {
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .portal-title {
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .portal-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .source-id {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .redirect-note {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.73rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-ACTIVE {
+      color: var(--active);
+      background: var(--active-bg);
+      border-color: var(--active-border);
+    }
+
+    .status-MAINTENANCE {
+      color: var(--maint);
+      background: var(--maint-bg);
+      border-color: var(--maint-border);
+    }
+
+    .status-INACTIVE {
+      color: var(--down);
+      background: var(--down-bg);
+      border-color: var(--down-border);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stage-pill.stage-fallback {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .stage-pill.stage-down {
+      color: var(--down);
+      border-color: var(--down-border);
+    }
+
+    .http-pill {
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .latency-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 92px;
+    }
+
+    .latency-num {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .latency-bar-bg {
+      width: 84px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .latency-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .uptime-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .uptime-pct {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 52px;
+    }
+
+    .sparkline {
+      display: block;
+      overflow: visible;
+    }
+
+    .detail-text {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      max-width: 280px;
+    }
+
+    .ts-cell {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-muted {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .incident-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .incident-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+
+    .incident-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 16px 12px 36px;
+      }
+      .brand h1 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="pulse-dot" id="liveDot" title="Auto-polling every 60s"></span>
+          SEA Gov Portal Availability Monitor
+        </h1>
+        <p class="subtitle">
+          3-Status Monitor across 15 PHL &amp; IDN portals: Active, Maintenance, and Completely Down.
+        </p>
+      </div>
+
+      <div class="meta-actions">
+        <div class="pill-info" title="Timestamp in Indian Standard Time (UTC+5:30)">
+          Last Probe (IST): <strong id="lastCheckedIst">—</strong>
+        </div>
+        <div class="pill-info">
+          Auto-poll: <strong id="pollCountdown">60s</strong>
+        </div>
+        <button class="btn btn-primary" id="refreshBtn" type="button">↻ Refresh Now</button>
+        <button class="btn" id="togglePollBtn" type="button">Pause</button>
+        <button class="btn" id="exportBtn" type="button">⬇ Export CSV</button>
+        <button class="btn" id="themeBtn" type="button" title="Toggle Dark/Light Theme">☀ Theme</button>
+      </div>
+    </header>
+
+    <div class="policy-strip" aria-label="Active Monitoring & Retry Policy">
+      <div class="policy-pill">⏱ <strong>Sweep Cadence:</strong> Every 30 mins (IST)</div>
+      <div class="policy-pill">🔴 <strong>Down Confirmation:</strong> 45s primary → 2m wait → +5m → +10m → Completely Down</div>
+      <div class="policy-pill">🛠 <strong>Maintenance:</strong> Immediate classification (no retry)</div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Summary Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Monitored Portals</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiSplit">10 PHL · 5 IDN</div>
+      </div>
+      <div class="kpi-card kpi-active">
+        <div class="kpi-label">Active</div>
+        <div class="kpi-value" id="kpiActive" style="color: var(--active);">—</div>
+        <div class="kpi-sub">Site opens cleanly (HTTP 2xx)</div>
+      </div>
+      <div class="kpi-card kpi-maint">
+        <div class="kpi-label">Maintenance</div>
+        <div class="kpi-value" id="kpiMaint" style="color: var(--maint);">—</div>
+        <div class="kpi-sub">Notice detected (no retry)</div>
+      </div>
+      <div class="kpi-card kpi-down">
+        <div class="kpi-label">Completely Down</div>
+        <div class="kpi-value" id="kpiDown" style="color: var(--down);">—</div>
+        <div class="kpi-sub">Unreachable after 2m / +5m / +10m</div>
+      </div>
+      <div class="kpi-card kpi-accent">
+        <div class="kpi-label">Avg Latency / 7d Uptime</div>
+        <div class="kpi-value" id="kpiAvgLatency" style="color: var(--accent);">—</div>
+        <div class="kpi-sub" id="kpiOverallUptime">7d active rate: —</div>
+      </div>
+    </section>
+
+    <div class="banner" id="statusBanner"></div>
+
+    <section class="toolbar" aria-label="Filters and Search">
+      <div class="filter-group" id="countryFilters">
+        <button class="chip active" data-country="ALL" type="button">All Countries</button>
+        <button class="chip" data-country="PHL" type="button">🇵🇭 Philippines (PHL)</button>
+        <button class="chip" data-country="IDN" type="button">🇮🇩 Indonesia (IDN)</button>
+      </div>
+
+      <div class="filter-group" id="statusFilters">
+        <button class="chip active" data-status="ALL" type="button">All 3 Statuses</button>
+        <button class="chip" data-status="ACTIVE" type="button">Active</button>
+        <button class="chip" data-status="MAINTENANCE" type="button">Maintenance</button>
+        <button class="chip" data-status="INACTIVE" type="button">Completely Down</button>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search portal, source_id, URL, or detail..."
+          aria-label="Search portals"
+        />
+      </div>
+    </section>
+
+    <section class="table-card" aria-label="Portal Availability Table">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="country">Country ↕</th>
+              <th class="sortable" data-sort="portal_name">Portal &amp; Source ID ↕</th>
+              <th class="sortable" data-sort="status">Status &amp; Retry Stage ↕</th>
+              <th class="sortable" data-sort="http_code">HTTP ↕</th>
+              <th class="sortable" data-sort="latency_ms">Latency ↕</th>
+              <th class="sortable" data-sort="uptime_7d">7d Uptime &amp; Trend ↕</th>
+              <th>Diagnostic Detail</th>
+              <th>Checked At (IST)</th>
+            </tr>
+          </thead>
+          <tbody id="portalTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">Loading latest_status.csv…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <div class="panel">
+        <h2>
+          <span>Recent Status Transitions</span>
+          <span class="panel-muted" id="transitionSummary">Derived from 7-day history.csv</span>
+        </h2>
+        <div class="incident-list" id="incidentList">
+          <div class="panel-muted">Loading historical transitions…</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      GitHub Actions 30m schedule · 3 statuses only (Active / Maintenance / Completely Down) · Down retries: 2m → +5m → +10m · IST (UTC+5:30)
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const POLL_INTERVAL_SEC = 60;
+      const STATUS_META = {
+        ACTIVE: { label: "Active", icon: "●", order: 1 },
+        MAINTENANCE: { label: "Maintenance", icon: "▲", order: 2 },
+        INACTIVE: { label: "Completely Down", icon: "✕", order: 3 },
+      };
+
+      const COUNTRY_FLAGS = {
+        PHL: "🇵🇭 PHL",
+        IDN: "🇮🇩 IDN",
+      };
+
+      const STAGE_LABELS = {
+        initial: { text: "30m Sweep", cls: "" },
+        fallback_2m: { text: "2m Fallback (Pending +5m/+10m)", cls: "stage-fallback" },
+        retry_5m: { text: "Down Retry +5m (Pending +10m)", cls: "stage-down" },
+        retry_10m: { text: "Down Retry +10m (Final)", cls: "stage-down" },
+      };
+
+      const state = {
+        rows: [],
+        historyBySource: new Map(),
+        transitions: [],
+        countryFilter: "ALL",
+        statusFilter: "ALL",
+        searchQuery: "",
+        sortKey: "default",
+        sortDir: "asc",
+        countdown: POLL_INTERVAL_SEC,
+        pollingPaused: false,
+      };
+
+      const el = {
+        lastCheckedIst: document.getElementById("lastCheckedIst"),
+        pollCountdown: document.getElementById("pollCountdown"),
+        liveDot: document.getElementById("liveDot"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        togglePollBtn: document.getElementById("togglePollBtn"),
+        exportBtn: document.getElementById("exportBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiSplit: document.getElementById("kpiSplit"),
+        kpiActive: document.getElementById("kpiActive"),
+        kpiMaint: document.getElementById("kpiMaint"),
+        kpiDown: document.getElementById("kpiDown"),
+        kpiAvgLatency: document.getElementById("kpiAvgLatency"),
+        kpiOverallUptime: document.getElementById("kpiOverallUptime"),
+        statusBanner: document.getElementById("statusBanner"),
+        countryFilters: document.getElementById("countryFilters"),
+        statusFilters: document.getElementById("statusFilters"),
+        searchInput: document.getElementById("searchInput"),
+        portalTableBody: document.getElementById("portalTableBody"),
+        incidentList: document.getElementById("incidentList"),
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            return parsed.href;
+          }
+        } catch {
+          return "#";
+        }
+        return "#";
+      }
+
+      function normalizeStatus(raw) {
+        if (raw === "ACTIVE" || raw === "MAINTENANCE" || raw === "INACTIVE") return raw;
+        return "INACTIVE";
+      }
+
+      function formatStage(stage, status) {
+        const key = stage || "initial";
+        if (status !== "INACTIVE") {
+          if (key === "fallback_2m") return { text: "Recovered (2m Fallback)", cls: "stage-fallback" };
+          if (key === "retry_5m") return { text: "Recovered (+5m Retry)", cls: "stage-fallback" };
+          if (key === "retry_10m") return { text: "Recovered (+10m Retry)", cls: "stage-fallback" };
+          return { text: "30m Sweep", cls: "" };
+        }
+        return STAGE_LABELS[key] || { text: key, cls: "stage-down" };
+      }
+
+      function formatLatency(ms) {
+        if (!ms) return "—";
+        if (ms >= 1000) return `${(ms / 1000).toFixed(1)} s`;
+        return `${ms} ms`;
+      }
+
+      function parseCsv(text) {
+        if (!text || !text.trim()) return [];
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+
+        if (rows.length < 2) return [];
+        const headers = rows[0].map((h) => h.trim());
+        const records = [];
+
+        for (let r = 1; r < rows.length; r++) {
+          const cells = rows[r];
+          if (cells.length === 1 && cells[0].trim() === "") continue;
+          const obj = {};
+          for (let c = 0; c < headers.length; c++) {
+            obj[headers[c]] = (cells[c] ?? "").trim();
+          }
+          obj.status = normalizeStatus(obj.status);
+          records.push(obj);
+        }
+        return records;
+      }
+
+      function computeHistoryMetrics(historyRows) {
+        const bySource = new Map();
+        for (const row of historyRows) {
+          const sid = row.source_id;
+          if (!sid) continue;
+          if (!bySource.has(sid)) bySource.set(sid, []);
+          bySource.get(sid).push({
+            checked_at_ist: row.checked_at_ist,
+            country: row.country,
+            source_id: sid,
+            status: normalizeStatus(row.status),
+            http_code: Number(row.http_code || 0),
+            latency_ms: Number(row.latency_ms || 0),
+            retry_stage: row.retry_stage || "initial",
+          });
+        }
+
+        const transitions = [];
+        for (const [sid, samples] of bySource.entries()) {
+          for (let i = 1; i < samples.length; i++) {
+            if (samples[i].status !== samples[i - 1].status) {
+              transitions.push({
+                source_id: sid,
+                country: samples[i].country,
+                from: samples[i - 1].status,
+                to: samples[i].status,
+                at: samples[i].checked_at_ist,
+                stage: samples[i].retry_stage,
+              });
+            }
+          }
+        }
+
+        transitions.sort((a, b) => b.at.localeCompare(a.at));
+        return { bySource, transitions };
+      }
+
+      function getPortalUptimePct(sourceId) {
+        const samples = state.historyBySource.get(sourceId);
+        if (!samples || samples.length === 0) return null;
+        const activeCount = samples.filter((s) => s.status === "ACTIVE").length;
+        return Math.round((activeCount / samples.length) * 1000) / 10;
+      }
+
+      function buildSparklineSvg(sourceId) {
+        const samples = state.historyBySource.get(sourceId);
+        if (!samples || samples.length === 0) {
+          return '<span style="color: var(--text-dim); font-size: 0.76rem;">No history yet</span>';
+        }
+        const recent = samples.slice(-36);
+        const width = 108;
+        const height = 24;
+        const maxLat = Math.max(1500, ...recent.map((s) => s.latency_ms || 0));
+        const barW = Math.max(2, Math.floor((width - (recent.length - 1)) / recent.length));
+        const gap = 1;
+
+        const colorMap = {
+          ACTIVE: "var(--active)",
+          MAINTENANCE: "var(--maint)",
+          INACTIVE: "var(--down)",
+        };
+
+        const bars = recent
+          .map((s, idx) => {
+            const x = idx * (barW + gap);
+            const norm = s.status === "INACTIVE" ? 1 : Math.max(0.18, (s.latency_ms || 200) / maxLat);
+            const h = Math.max(4, Math.round(norm * (height - 2)));
+            const y = height - h;
+            const fill = colorMap[s.status] || "var(--down)";
+            const tip = `${s.checked_at_ist} [${s.retry_stage}]: ${s.status} (${formatLatency(s.latency_ms)})`;
+            return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="1" fill="${fill}" opacity="0.9"><title>${escapeHtml(tip)}</title></rect>`;
+          })
+          .join("");
+
+        return `<svg class="sparkline" width="${Math.max(width, recent.length * (barW + gap))}" height="${height}" viewBox="0 0 ${Math.max(width, recent.length * (barW + gap))} ${height}" aria-hidden="true">${bars}</svg>`;
+      }
+
+      function showBanner(html, isError = false) {
+        el.statusBanner.innerHTML = html;
+        el.statusBanner.classList.toggle("error", isError);
+        el.statusBanner.classList.toggle("visible", Boolean(html));
+      }
+
+      function updateKpis() {
+        const rows = state.rows;
+        const total = rows.length;
+        const counts = { ACTIVE: 0, MAINTENANCE: 0, INACTIVE: 0 };
+        let latencySum = 0;
+        let latencyCount = 0;
+        let phlCount = 0;
+        let idnCount = 0;
+
+        for (const r of rows) {
+          if (counts[r.status] !== undefined) counts[r.status]++;
+          if (r.country === "PHL") phlCount++;
+          if (r.country === "IDN") idnCount++;
+          const lat = Number(r.latency_ms);
+          if (!Number.isNaN(lat) && lat > 0) {
+            latencySum += lat;
+            latencyCount++;
+          }
+        }
+
+        el.kpiTotal.textContent = total || "0";
+        el.kpiSplit.textContent = `${phlCount} PHL · ${idnCount} IDN`;
+        el.kpiActive.textContent = counts.ACTIVE;
+        el.kpiMaint.textContent = counts.MAINTENANCE;
+        el.kpiDown.textContent = counts.INACTIVE;
+        el.kpiAvgLatency.textContent = latencyCount ? formatLatency(Math.round(latencySum / latencyCount)) : "—";
+
+        const latestTs = rows
+          .map((r) => r.checked_at_ist)
+          .filter(Boolean)
+          .sort()
+          .pop() || "Pending first run";
+        el.lastCheckedIst.textContent = latestTs;
+
+        let histTotal = 0;
+        let histActive = 0;
+        for (const samples of state.historyBySource.values()) {
+          histTotal += samples.length;
+          histActive += samples.filter((s) => s.status === "ACTIVE").length;
+        }
+        el.kpiOverallUptime.textContent = histTotal
+          ? `7d active rate: ${(Math.round((histActive / histTotal) * 1000) / 10).toFixed(1)}% (${histTotal} checks)`
+          : "7d active rate: awaiting history";
+      }
+
+      function getFilteredRows() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = state.rows.filter((r) => {
+          if (state.countryFilter !== "ALL" && r.country !== state.countryFilter) return false;
+          if (state.statusFilter !== "ALL" && r.status !== state.statusFilter) return false;
+          if (q) {
+            const hay = `${r.country} ${r.portal_name} ${r.source_id} ${r.url} ${r.retry_stage} ${r.detail}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sortKey === "default") return filtered;
+
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        return [...filtered].sort((a, b) => {
+          if (state.sortKey === "latency_ms" || state.sortKey === "http_code") {
+            return (Number(a[state.sortKey] || 0) - Number(b[state.sortKey] || 0)) * dir;
+          }
+          if (state.sortKey === "uptime_7d") {
+            const ua = getPortalUptimePct(a.source_id) ?? -1;
+            const ub = getPortalUptimePct(b.source_id) ?? -1;
+            return (ua - ub) * dir;
+          }
+          if (state.sortKey === "status") {
+            const oa = STATUS_META[a.status]?.order ?? 99;
+            const ob = STATUS_META[b.status]?.order ?? 99;
+            return (oa - ob) * dir;
+          }
+          return String(a[state.sortKey] || "").localeCompare(String(b[state.sortKey] || "")) * dir;
+        });
+      }
+
+      function latencyColor(ms) {
+        if (ms <= 2000) return "var(--active)";
+        if (ms <= 15000) return "var(--maint)";
+        return "var(--down)";
+      }
+
+      function renderTable() {
+        const filtered = getFilteredRows();
+
+        if (state.rows.length === 0) {
+          el.portalTableBody.innerHTML =
+            '<tr><td colspan="8" class="empty-state">No probe records in <code>latest_status.csv</code> yet. Trigger the GitHub Actions workflow once to populate live data.</td></tr>';
+          return;
+        }
+
+        if (filtered.length === 0) {
+          el.portalTableBody.innerHTML =
+            '<tr><td colspan="8" class="empty-state">No portals match your active filters.</td></tr>';
+          return;
+        }
+
+        const html = filtered
+          .map((r) => {
+            const meta = STATUS_META[r.status] || STATUS_META.INACTIVE;
+            const httpNum = Number(r.http_code || 0);
+            const httpDisplay = httpNum > 0 ? String(httpNum) : "ERR";
+            const lat = Number(r.latency_ms || 0);
+            const barWidth = Math.min(100, Math.max(8, Math.round((lat / 45000) * 100)));
+            const uptime = getPortalUptimePct(r.source_id);
+            const uptimeStr = uptime !== null ? `${uptime.toFixed(1)}%` : "—";
+            const redirected = r.final_url && r.final_url !== r.url;
+            const href = safeUrl(r.url);
+            const stageInfo = formatStage(r.retry_stage, r.status);
+
+            return `
+              <tr class="row-${escapeHtml(r.status)}">
+                <td><span class="country-badge">${escapeHtml(COUNTRY_FLAGS[r.country] || r.country)}</span></td>
+                <td>
+                  <a class="portal-title" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                    ${escapeHtml(r.portal_name)} ↗
+                  </a>
+                  <span class="source-id">${escapeHtml(r.source_id)}</span>
+                  ${redirected ? `<span class="redirect-note">↪ ${escapeHtml(r.final_url)}</span>` : ""}
+                </td>
+                <td>
+                  <div>
+                    <span class="status-badge status-${escapeHtml(r.status)}">
+                      ${meta.icon} ${escapeHtml(meta.label)}
+                    </span>
+                  </div>
+                  <span class="stage-pill ${stageInfo.cls}">${escapeHtml(stageInfo.text)}</span>
+                </td>
+                <td><span class="http-pill">${escapeHtml(httpDisplay)}</span></td>
+                <td>
+                  <div class="latency-wrap">
+                    <span class="latency-num">${escapeHtml(formatLatency(lat))}</span>
+                    <div class="latency-bar-bg">
+                      <div class="latency-bar-fill" style="width:${barWidth}%; background:${latencyColor(lat)};"></div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="uptime-cell">
+                    <span class="uptime-pct">${escapeHtml(uptimeStr)}</span>
+                    ${buildSparklineSvg(r.source_id)}
+                  </div>
+                </td>
+                <td class="detail-text">${escapeHtml(r.detail || "—")}</td>
+                <td class="ts-cell">${escapeHtml(r.checked_at_ist || "—")}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        el.portalTableBody.innerHTML = html;
+      }
+
+      function renderTransitions() {
+        const portalMap = new Map(state.rows.map((r) => [r.source_id, r.portal_name]));
+        const items = state.transitions.slice(0, 12);
+
+        if (items.length === 0) {
+          el.incidentList.innerHTML =
+            '<div class="panel-muted">No status transitions recorded in the current 7-day history window.</div>';
+          return;
+        }
+
+        el.incidentList.innerHTML = items
+          .map((t) => {
+            const name = portalMap.get(t.source_id) || t.source_id;
+            const fromMeta = STATUS_META[t.from] || { label: t.from };
+            const toMeta = STATUS_META[t.to] || { label: t.to };
+            const stageInfo = formatStage(t.stage, t.to);
+            return `
+              <div class="incident-item">
+                <div class="incident-left">
+                  <span class="country-badge">${escapeHtml(t.country)}</span>
+                  <strong>${escapeHtml(name)}</strong>
+                  <span class="status-badge status-${escapeHtml(t.from)}">${escapeHtml(fromMeta.label)}</span>
+                  <span>→</span>
+                  <span class="status-badge status-${escapeHtml(t.to)}">${escapeHtml(toMeta.label)}</span>
+                  <span class="stage-pill ${stageInfo.cls}">${escapeHtml(stageInfo.text)}</span>
+                </div>
+                <span class="ts-cell">${escapeHtml(t.at)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      async function fetchCsv(path) {
+        const resp = await fetch(`${path}?_t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} fetching ${path}`);
+        }
+        return parseCsv(await resp.text());
+      }
+
+      async function loadData() {
+        try {
+          const [latestRows, historyRows] = await Promise.all([
+            fetchCsv("./latest_status.csv"),
+            fetchCsv("./history.csv").catch(() => []),
+          ]);
+
+          state.rows = latestRows;
+          const { bySource, transitions } = computeHistoryMetrics(historyRows);
+          state.historyBySource = bySource;
+          state.transitions = transitions;
+
+          updateKpis();
+          renderTable();
+          renderTransitions();
+
+          if (latestRows.length === 0) {
+            showBanner(
+              "<strong>Waiting for initial probe data:</strong> Trigger <strong>Actions → 24/7 SEA Portal Availability Monitor → Run workflow</strong> to populate <code>latest_status.csv</code>."
+            );
+          } else {
+            showBanner("");
+          }
+        } catch (err) {
+          showBanner(
+            `<strong>Unable to load <code>./latest_status.csv</code>:</strong> ${escapeHtml(err.message)}. Ensure GitHub Pages is serving from the repository root (or run via local HTTP server).`,
+            true
+          );
+        }
+      }
+
+      function exportVisibleCsv() {
+        const rows = getFilteredRows();
+        if (!rows.length) return;
+        const headers = [
+          "country",
+          "source_id",
+          "portal_name",
+          "url",
+          "status",
+          "http_code",
+          "latency_ms",
+          "checked_at_ist",
+          "final_url",
+          "retry_stage",
+          "detail",
+        ];
+        const csvLines = [
+          headers.join(","),
+          ...rows.map((r) =>
+            headers
+              .map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`)
+              .join(",")
+          ),
+        ];
+        const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "sea_portal_status_export.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      el.countryFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-country]");
+        if (!btn) return;
+        state.countryFilter = btn.dataset.country;
+        el.countryFilters.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderTable();
+      });
+
+      el.statusFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-status]");
+        if (!btn) return;
+        state.statusFilter = btn.dataset.status;
+        el.statusFilters.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderTable();
+      });
+
+      el.searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderTable();
+      });
+
+      document.querySelectorAll("thead th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = key;
+            state.sortDir = "asc";
+          }
+          renderTable();
+        });
+      });
+
+      el.refreshBtn.addEventListener("click", () => {
+        state.countdown = POLL_INTERVAL_SEC;
+        loadData();
+      });
+
+      el.togglePollBtn.addEventListener("click", () => {
+        state.pollingPaused = !state.pollingPaused;
+        el.togglePollBtn.textContent = state.pollingPaused ? "Resume" : "Pause";
+        el.liveDot.style.opacity = state.pollingPaused ? "0.3" : "1";
+        el.pollCountdown.textContent = state.pollingPaused ? "Paused" : `${state.countdown}s`;
+      });
+
+      el.exportBtn.addEventListener("click", exportVisibleCsv);
+
+      const savedTheme = localStorage.getItem("sea_monitor_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      el.themeBtn.addEventListener("click", () => {
+        const next =
+          document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("sea_monitor_theme", next);
+      });
+
+      setInterval(() => {
+        if (state.pollingPaused) return;
+        state.countdown -= 1;
+        if (state.countdown <= 0) {
+          state.countdown = POLL_INTERVAL_SEC;
+          loadData();
+        }
+        el.pollCountdown.textContent = `${state.countdown}s`;
+      }, 1000);
+
+      loadData();
+    })();
+  </script>
+</body>
+</html>
