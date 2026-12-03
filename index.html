@@ -1,65 +1,90 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEA Gov Portal Monitor — PHL &amp; IDN Availability Dashboard</title>
+  <title>SEA Portal Monitor — PHL &amp; IDN Availability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-elevated: #11182d;
-      --bg-card: #151f38;
-      --bg-hover: #1b2746;
-      --border: #263354;
-      --text: #e6ecf8;
-      --text-muted: #93a3c7;
-      --text-dim: #6f80a8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-
-      --active: #10b981;
-      --active-bg: rgba(16, 185, 129, 0.14);
-      --active-border: rgba(16, 185, 129, 0.42);
-
-      --maint: #f59e0b;
-      --maint-bg: rgba(245, 158, 11, 0.15);
-      --maint-border: rgba(245, 158, 11, 0.45);
-
-      --down: #f43f5e;
-      --down-bg: rgba(244, 63, 94, 0.15);
-      --down-border: rgba(244, 63, 94, 0.45);
-
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    [data-theme="light"] {
-      --bg: #f3f6fc;
-      --bg-elevated: #ffffff;
-      --bg-card: #ffffff;
-      --bg-hover: #f8faff;
-      --border: #dce4f2;
-      --text: #111827;
-      --text-muted: #4b5563;
-      --text-dim: #6b7280;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.1);
+      --paper: #ffffff;
+      --bone: #f4f1ea;
+      --wash: #f5f6f8;
+      --raised: #ffffff;
+      --ink: #0b0d12;
+      --ink-2: #30353f;
+      --muted: #5f6571;
+      --faint: #8b919b;
+      --rule: #e2e5ea;
+      --line: #c6cad2;
+      --blue: #2459e8;
+      --blue-deep: #1b47c7;
+      --blue-wash: #f1f5fe;
+      --on-blue: #ffffff;
+      --fill: #0b0d12;
+      --on-fill: #ffffff;
+      --fill-hover: #22262f;
 
       --active: #059669;
-      --active-bg: rgba(16, 185, 129, 0.12);
-      --active-border: rgba(5, 150, 105, 0.38);
+      --active-bg: #ecfdf5;
+      --active-border: #a7f3d0;
 
-      --maint: #d97706;
-      --maint-bg: rgba(245, 158, 11, 0.12);
-      --maint-border: rgba(217, 119, 6, 0.4);
+      --maint: #b45309;
+      --maint-bg: #fffbeb;
+      --maint-border: #fde68a;
 
-      --down: #e11d48;
-      --down-bg: rgba(225, 29, 72, 0.11);
-      --down-border: rgba(225, 29, 72, 0.38);
+      --down: #d92d20;
+      --down-bg: #fef3f2;
+      --down-border: #fecdca;
 
-      --shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      --display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+      --text: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --shadow-sm: 0 1px 2px rgba(11, 13, 18, 0.05);
+      --shadow-md: 0 12px 32px -12px rgba(11, 13, 18, 0.14);
+      --radius: 14px;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --paper: #0b0b0b;
+      --bone: #161616;
+      --wash: #161616;
+      --raised: #141416;
+      --ink: #f5f5f7;
+      --ink-2: #d1d1d6;
+      --muted: #98989d;
+      --faint: #6e6e73;
+      --rule: #1f1f23;
+      --line: #2d2d32;
+      --blue: #6aa1ff;
+      --blue-deep: #93bbff;
+      --blue-wash: #101a2e;
+      --on-blue: #0b0d12;
+      --fill: #f5f5f7;
+      --on-fill: #0b0b0b;
+      --fill-hover: #e5e5ea;
+
+      --active: #34d399;
+      --active-bg: rgba(16, 185, 129, 0.14);
+      --active-border: rgba(52, 211, 153, 0.35);
+
+      --maint: #fbbf24;
+      --maint-bg: rgba(245, 158, 11, 0.14);
+      --maint-border: rgba(251, 191, 36, 0.35);
+
+      --down: #ff7a6e;
+      --down-bg: rgba(217, 45, 32, 0.16);
+      --down-border: rgba(255, 122, 110, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+      color-scheme: dark;
     }
 
     * {
@@ -68,202 +93,346 @@
 
     body {
       margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 15px/1.5 var(--text);
+      letter-spacing: -0.006em;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    .container {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 24px 20px 48px;
+    /* Sticky Editorial Nav (enjoy.dev style) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .topbar {
+    .wrap {
+      width: min(1280px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    .nav-bar {
+      min-height: 72px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 14px;
+      padding: 12px 0;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--active);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 2.2s infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .policy-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .policy-pill {
+    .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      gap: 10px;
+      font: 600 18px/1 var(--display);
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
-    .policy-pill strong {
-      color: var(--text);
-      font-weight: 600;
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .meta-actions {
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .nav-controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pill-info {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
-    .pill-info strong {
-      color: var(--text);
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .meta-pill strong {
       font-family: var(--mono);
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--active);
+      flex-shrink: 0;
     }
 
     .btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 13.5px/1 var(--text);
       border-radius: 9px;
-      padding: 7px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      padding: 9px 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--accent);
+      background: var(--wash);
+      border-color: var(--line);
     }
 
     .btn:active {
       transform: translateY(1px);
     }
 
-    .btn-primary {
-      background: var(--accent-soft);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--accent);
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: var(--border);
-    }
-
-    .kpi-card.kpi-active::before { background: var(--active); }
-    .kpi-card.kpi-maint::before { background: var(--maint); }
-    .kpi-card.kpi-down::before { background: var(--down); }
-    .kpi-card.kpi-accent::before { background: var(--accent); }
-
-    .kpi-label {
-      font-size: 0.77rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+    .btn-solid {
+      background: var(--fill);
+      color: var(--on-fill);
+      border-color: var(--fill);
       font-weight: 600;
     }
 
-    .kpi-value {
-      margin-top: 6px;
-      font-size: 1.75rem;
-      font-weight: 700;
+    .btn-solid:hover {
+      background: var(--fill-hover);
+      border-color: var(--fill-hover);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--on-blue);
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-deep);
+      border-color: var(--blue-deep);
+    }
+
+    /* Main Content */
+    main {
+      padding: 32px 0 64px;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font: 600 clamp(28px, 3.6vw, 42px)/1.06 var(--display);
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .schedule-card {
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .schedule-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .schedule-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .schedule-time {
+      font: 600 14px/1.3 var(--mono);
+      color: var(--ink);
+    }
+
+    .schedule-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Manual Run Drawer */
+    .manual-panel {
+      display: none;
+      background: var(--blue-wash);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .manual-panel.open {
+      display: block;
+    }
+
+    .manual-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .manual-head h2 {
+      margin: 0;
+      font: 600 16px/1.25 var(--display);
+      letter-spacing: -0.02em;
+    }
+
+    .manual-head p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .manual-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-field {
+      flex: 1 1 280px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: var(--ink);
+      font: 400 13.5px/1.3 var(--mono);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--blue);
+    }
+
+    .manual-status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
       font-family: var(--mono);
-      line-height: 1.15;
+    }
+
+    /* Policy Chips */
+    .policy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .policy-chip {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 6px 11px;
+    }
+
+    .policy-chip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--raised);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      margin-top: 8px;
+      font: 600 30px/1.1 var(--display);
+      letter-spacing: -0.03em;
     }
 
     .kpi-sub {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--text-dim);
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
     .banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
       display: none;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
     }
 
     .banner.visible {
@@ -274,100 +443,96 @@
       border-left-color: var(--down);
     }
 
-    .banner strong {
-      color: var(--text);
-    }
-
+    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 12px 14px;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
       margin-bottom: 16px;
     }
 
     .filter-group {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .chip {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--muted);
+      font: 500 13px/1 var(--text);
       border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.81rem;
-      font-weight: 600;
+      padding: 7px 11px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.13s ease;
     }
 
     .chip:hover {
-      color: var(--text);
-      background: var(--bg-hover);
+      color: var(--ink);
+      background: var(--paper);
+      border-color: var(--rule);
     }
 
     .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
     }
 
     .chip[data-status="ACTIVE"].active {
-      background: var(--active-bg);
-      border-color: var(--active-border);
       color: var(--active);
+      border-color: var(--active-border);
+      background: var(--active-bg);
     }
 
     .chip[data-status="MAINTENANCE"].active {
-      background: var(--maint-bg);
-      border-color: var(--maint-border);
       color: var(--maint);
+      border-color: var(--maint-border);
+      background: var(--maint-bg);
     }
 
     .chip[data-status="INACTIVE"].active {
-      background: var(--down-bg);
-      border-color: var(--down-border);
       color: var(--down);
+      border-color: var(--down-border);
+      background: var(--down-bg);
     }
 
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .search-wrap {
       flex: 1 1 240px;
       max-width: 340px;
     }
 
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: var(--paper);
+      border: 1px solid var(--rule);
       border-radius: 8px;
-      padding: 7px 12px;
-      color: var(--text);
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      color: var(--ink);
+      font: 400 13.5px/1.3 var(--text);
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
+    .search-wrap input:focus {
+      border-color: var(--blue);
     }
 
+    /* Table */
     .table-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--raised);
+      border: 1px solid var(--rule);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
 
@@ -378,19 +543,20 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
-      font-size: 0.88rem;
+      min-width: 1020px;
+      font-size: 13.5px;
     }
 
     thead th {
       text-align: left;
       padding: 12px 14px;
-      font-size: 0.75rem;
+      font-size: 11.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--wash);
+      border-bottom: 1px solid var(--rule);
       white-space: nowrap;
       user-select: none;
     }
@@ -400,11 +566,11 @@
     }
 
     thead th.sortable:hover {
-      color: var(--text);
+      color: var(--ink);
     }
 
     tbody tr {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       transition: background 0.12s ease;
     }
 
@@ -413,64 +579,53 @@
     }
 
     tbody tr:hover {
-      background: var(--bg-hover);
+      background: var(--wash);
     }
 
     tbody tr.row-ACTIVE { box-shadow: inset 3px 0 0 var(--active); }
-    tbody tr.row-MAINTENANCE {
-      box-shadow: inset 3px 0 0 var(--maint);
-      background: rgba(245, 158, 11, 0.04);
-    }
-    tbody tr.row-INACTIVE {
-      box-shadow: inset 3px 0 0 var(--down);
-      background: rgba(244, 63, 94, 0.05);
-    }
+    tbody tr.row-MAINTENANCE { box-shadow: inset 3px 0 0 var(--maint); }
+    tbody tr.row-INACTIVE { box-shadow: inset 3px 0 0 var(--down); }
 
     td {
-      padding: 12px 14px;
+      padding: 13px 14px;
       vertical-align: middle;
     }
 
-    .country-badge {
+    .country-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      font: 500 12px/1 var(--mono);
+      padding: 4px 8px;
       border-radius: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
     }
 
-    .portal-title {
+    .portal-link {
       font-weight: 600;
-      color: var(--text);
+      color: var(--ink);
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
-    .portal-title:hover {
-      color: var(--accent);
+    .portal-link:hover {
+      color: var(--blue);
       text-decoration: underline;
     }
 
     .source-id {
       display: block;
-      margin-top: 2px;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--text-dim);
+      margin-top: 3px;
+      font: 400 11.5px/1.3 var(--mono);
+      color: var(--faint);
     }
 
     .redirect-note {
       display: block;
       margin-top: 2px;
-      font-size: 0.73rem;
-      color: var(--accent);
+      font: 400 11.5px/1.3 var(--mono);
+      color: var(--blue);
       word-break: break-all;
     }
 
@@ -480,9 +635,8 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
       border: 1px solid transparent;
     }
@@ -507,35 +661,33 @@
 
     .stage-pill {
       display: inline-block;
-      margin-top: 4px;
-      font-family: var(--mono);
-      font-size: 0.71rem;
+      margin-top: 5px;
+      font: 400 11px/1.2 var(--mono);
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      color: var(--muted);
     }
 
     .stage-pill.stage-fallback {
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--blue);
+      border-color: rgba(36, 89, 232, 0.35);
+      background: var(--blue-wash);
     }
 
     .stage-pill.stage-down {
       color: var(--down);
       border-color: var(--down-border);
+      background: var(--down-bg);
     }
 
     .http-pill {
-      font-family: var(--mono);
-      font-size: 0.79rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      font: 500 12px/1 var(--mono);
+      padding: 4px 8px;
       border-radius: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: var(--wash);
+      border: 1px solid var(--rule);
       display: inline-block;
     }
 
@@ -543,20 +695,18 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      min-width: 92px;
+      min-width: 90px;
     }
 
     .latency-num {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font: 500 12.5px/1 var(--mono);
     }
 
     .latency-bar-bg {
-      width: 84px;
-      height: 5px;
+      width: 82px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--bg-elevated);
+      background: var(--rule);
       overflow: hidden;
     }
 
@@ -573,59 +723,48 @@
     }
 
     .uptime-pct {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-width: 52px;
-    }
-
-    .sparkline {
-      display: block;
-      overflow: visible;
+      font: 600 12.5px/1 var(--mono);
+      min-width: 48px;
     }
 
     .detail-text {
-      font-size: 0.81rem;
-      color: var(--text-muted);
+      font-size: 12.5px;
+      color: var(--muted);
       max-width: 280px;
     }
 
     .ts-cell {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font: 400 12px/1.3 var(--mono);
+      color: var(--muted);
       white-space: nowrap;
     }
 
-    .section-grid {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
     .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      margin-top: 22px;
+      background: var(--raised);
+      border: 1px solid var(--rule);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      font-weight: 700;
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font: 600 16px/1.2 var(--display);
+      letter-spacing: -0.02em;
     }
 
     .panel-muted {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      font-weight: 500;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
     .incident-list {
@@ -639,11 +778,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      font-size: 13px;
     }
 
     .incident-left {
@@ -653,86 +792,149 @@
       gap: 8px;
     }
 
-    .footer {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
     .empty-state {
       text-align: center;
       padding: 36px 20px;
-      color: var(--text-muted);
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
     @media (max-width: 720px) {
-      .container {
-        padding: 16px 12px 36px;
+      .wrap {
+        width: calc(100% - 28px);
       }
-      .brand h1 {
-        font-size: 1.25rem;
+      main {
+        padding-top: 20px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <h1>
-          <span class="pulse-dot" id="liveDot" title="Auto-polling every 60s"></span>
-          SEA Gov Portal Availability Monitor
-        </h1>
-        <p class="subtitle">
-          3-Status Monitor across 15 PHL &amp; IDN portals: Active, Maintenance, and Completely Down.
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <div class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-dot" style="background:#2878ef;"></span>
+          <span class="brand-dot" style="background:#f58220;"></span>
+          <span class="brand-dot" style="background:#ed438b;"></span>
+        </span>
+        <span>SEA Portal Monitor</span>
+      </div>
+
+      <div class="nav-controls">
+        <div class="meta-pill" title="Next automated 30-minute sweep in IST">
+          Next Run (IST): <strong id="nextScheduledIst">—</strong>
+        </div>
+        <div class="meta-pill" title="Last completed probe timestamp in IST">
+          Last Probe: <strong id="lastCheckedIst">—</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="live-dot" id="liveDot"></span>
+          Poll: <strong id="pollCountdown">60s</strong>
+        </div>
+        <button class="btn btn-solid" id="manualRunToggleBtn" type="button">▶ Run All Sites Now</button>
+        <button class="btn" id="refreshBtn" type="button">↻ Refresh Data</button>
+        <button class="btn" id="togglePollBtn" type="button">Pause</button>
+        <button class="btn" id="exportBtn" type="button">⬇ CSV</button>
+        <button class="btn" id="themeBtn" type="button" title="Toggle Light/Dark Mode">◐ Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div>
+        <h1 class="hero-title">Southeast Asia Gov Portal Status</h1>
+        <p class="hero-sub">
+          Live passive availability across 15 Philippines &amp; Indonesia government endpoints with strictly 3 statuses: Active, Maintenance, and Completely Down.
         </p>
       </div>
 
-      <div class="meta-actions">
-        <div class="pill-info" title="Timestamp in Indian Standard Time (UTC+5:30)">
-          Last Probe (IST): <strong id="lastCheckedIst">—</strong>
+      <div class="schedule-card">
+        <div class="schedule-info">
+          <span class="schedule-label">Automated Schedule + Ad-Hoc Runs</span>
+          <span class="schedule-time" id="scheduleWindowText">Every 30m (:00 / :30 IST)</span>
+          <span class="schedule-note">A manual run (e.g. 12:29) executes immediately without cancelling the 12:30 scheduled run.</span>
         </div>
-        <div class="pill-info">
-          Auto-poll: <strong id="pollCountdown">60s</strong>
-        </div>
-        <button class="btn btn-primary" id="refreshBtn" type="button">↻ Refresh Now</button>
-        <button class="btn" id="togglePollBtn" type="button">Pause</button>
-        <button class="btn" id="exportBtn" type="button">⬇ Export CSV</button>
-        <button class="btn" id="themeBtn" type="button" title="Toggle Dark/Light Theme">☀ Theme</button>
       </div>
-    </header>
+    </section>
 
-    <div class="policy-strip" aria-label="Active Monitoring & Retry Policy">
-      <div class="policy-pill">⏱ <strong>Sweep Cadence:</strong> Every 30 mins (IST)</div>
-      <div class="policy-pill">🔴 <strong>Down Confirmation:</strong> 45s primary → 2m wait → +5m → +10m → Completely Down</div>
-      <div class="policy-pill">🛠 <strong>Maintenance:</strong> Immediate classification (no retry)</div>
+    <section class="manual-panel" id="manualPanel" aria-label="Manual Run Trigger">
+      <div class="manual-head">
+        <div>
+          <h2>Manual Sweep — Check All 15 Portals Immediately</h2>
+          <p>
+            Triggers an immediate GitHub Actions run (`workflow_dispatch`) for all 15 portals right now. Your regular 30-minute schedule (`:00` / `:30` IST) continues to run independently on time.
+          </p>
+        </div>
+        <button class="btn" id="closeManualBtn" type="button">✕ Close</button>
+      </div>
+
+      <div class="manual-grid">
+        <input
+          type="password"
+          class="input-field"
+          id="ghTokenInput"
+          placeholder="Optional: GitHub PAT (Actions: Read & write) saved only in this browser"
+          autocomplete="off"
+        />
+        <button class="btn btn-blue" id="dispatchNowBtn" type="button">▶ Trigger Sweep Now</button>
+        <a
+          class="btn"
+          id="actionsFallbackLink"
+          href="https://github.com/Ganesh5050/Website-Checker/actions/workflows/run_monitor.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open GitHub Actions ↗
+        </a>
+      </div>
+      <div class="manual-status" id="manualStatusText">
+        Save a GitHub Fine-Grained PAT (Actions: Read &amp; write) once for 1-click triggering here, or use "Open GitHub Actions ↗".
+      </div>
+    </section>
+
+    <div class="policy-row" aria-label="Monitoring Rules">
+      <div class="policy-chip"><strong>30m Cadence:</strong> Automated IST checks at :00 &amp; :30</div>
+      <div class="policy-chip"><strong>Down Confirmation:</strong> 45s primary → 2m wait → +5m → +10m → Completely Down</div>
+      <div class="policy-chip"><strong>Maintenance:</strong> Marked immediately (no retry)</div>
     </div>
 
     <section class="kpi-grid" aria-label="Summary Metrics">
       <div class="kpi-card">
         <div class="kpi-label">Monitored Portals</div>
-        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-val" id="kpiTotal">—</div>
         <div class="kpi-sub" id="kpiSplit">10 PHL · 5 IDN</div>
       </div>
-      <div class="kpi-card kpi-active">
+      <div class="kpi-card">
         <div class="kpi-label">Active</div>
-        <div class="kpi-value" id="kpiActive" style="color: var(--active);">—</div>
+        <div class="kpi-val" id="kpiActive" style="color: var(--active);">—</div>
         <div class="kpi-sub">Site opens cleanly (HTTP 2xx)</div>
       </div>
-      <div class="kpi-card kpi-maint">
+      <div class="kpi-card">
         <div class="kpi-label">Maintenance</div>
-        <div class="kpi-value" id="kpiMaint" style="color: var(--maint);">—</div>
-        <div class="kpi-sub">Notice detected (no retry)</div>
+        <div class="kpi-val" id="kpiMaint" style="color: var(--maint);">—</div>
+        <div class="kpi-sub">Maintenance notice (no retry)</div>
       </div>
-      <div class="kpi-card kpi-down">
+      <div class="kpi-card">
         <div class="kpi-label">Completely Down</div>
-        <div class="kpi-value" id="kpiDown" style="color: var(--down);">—</div>
+        <div class="kpi-val" id="kpiDown" style="color: var(--down);">—</div>
         <div class="kpi-sub">Unreachable after 2m / +5m / +10m</div>
       </div>
-      <div class="kpi-card kpi-accent">
+      <div class="kpi-card">
         <div class="kpi-label">Avg Latency / 7d Uptime</div>
-        <div class="kpi-value" id="kpiAvgLatency" style="color: var(--accent);">—</div>
+        <div class="kpi-val" id="kpiAvgLatency" style="color: var(--blue);">—</div>
         <div class="kpi-sub" id="kpiOverallUptime">7d active rate: —</div>
       </div>
     </section>
@@ -753,7 +955,7 @@
         <button class="chip" data-status="INACTIVE" type="button">Completely Down</button>
       </div>
 
-      <div class="search-box">
+      <div class="search-wrap">
         <input
           type="search"
           id="searchInput"
@@ -787,26 +989,29 @@
       </div>
     </section>
 
-    <section class="section-grid">
-      <div class="panel">
-        <h2>
-          <span>Recent Status Transitions</span>
-          <span class="panel-muted" id="transitionSummary">Derived from 7-day history.csv</span>
-        </h2>
-        <div class="incident-list" id="incidentList">
-          <div class="panel-muted">Loading historical transitions…</div>
-        </div>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent Status Transitions</h2>
+        <span class="panel-muted">Derived from 7-day history.csv</span>
+      </div>
+      <div class="incident-list" id="incidentList">
+        <div class="panel-muted">Loading historical transitions…</div>
       </div>
     </section>
 
     <footer class="footer">
-      GitHub Actions 30m schedule · 3 statuses only (Active / Maintenance / Completely Down) · Down retries: 2m → +5m → +10m · IST (UTC+5:30)
+      <span>Pure Python 3.10+ · GitHub Actions + GitHub Pages</span>
+      <span>Strictly IST (UTC+5:30) · Auto-polls CSV every 60s</span>
     </footer>
-  </div>
+  </main>
 
   <script>
     (() => {
       const POLL_INTERVAL_SEC = 60;
+      const WORKFLOW_FILE = "run_monitor.yml";
+      const TOKEN_STORAGE_KEY = "sea_monitor_gh_pat";
+      const THEME_STORAGE_KEY = "sea_monitor_theme";
+
       const STATUS_META = {
         ACTIVE: { label: "Active", icon: "●", order: 1 },
         MAINTENANCE: { label: "Maintenance", icon: "▲", order: 2 },
@@ -820,10 +1025,22 @@
 
       const STAGE_LABELS = {
         initial: { text: "30m Sweep", cls: "" },
+        manual: { text: "Manual Sweep", cls: "stage-fallback" },
         fallback_2m: { text: "2m Fallback (Pending +5m/+10m)", cls: "stage-fallback" },
         retry_5m: { text: "Down Retry +5m (Pending +10m)", cls: "stage-down" },
         retry_10m: { text: "Down Retry +10m (Final)", cls: "stage-down" },
       };
+
+      function detectRepoSlug() {
+        const host = window.location.hostname;
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        if (host.endsWith(".github.io") && parts.length >= 1) {
+          return `${host.replace(".github.io", "")}/${parts[0]}`;
+        }
+        return "Ganesh5050/Website-Checker";
+      }
+
+      const REPO_SLUG = detectRepoSlug();
 
       const state = {
         rows: [],
@@ -839,9 +1056,18 @@
       };
 
       const el = {
+        nextScheduledIst: document.getElementById("nextScheduledIst"),
+        scheduleWindowText: document.getElementById("scheduleWindowText"),
         lastCheckedIst: document.getElementById("lastCheckedIst"),
         pollCountdown: document.getElementById("pollCountdown"),
         liveDot: document.getElementById("liveDot"),
+        manualRunToggleBtn: document.getElementById("manualRunToggleBtn"),
+        manualPanel: document.getElementById("manualPanel"),
+        closeManualBtn: document.getElementById("closeManualBtn"),
+        ghTokenInput: document.getElementById("ghTokenInput"),
+        dispatchNowBtn: document.getElementById("dispatchNowBtn"),
+        actionsFallbackLink: document.getElementById("actionsFallbackLink"),
+        manualStatusText: document.getElementById("manualStatusText"),
         refreshBtn: document.getElementById("refreshBtn"),
         togglePollBtn: document.getElementById("togglePollBtn"),
         exportBtn: document.getElementById("exportBtn"),
@@ -860,6 +1086,8 @@
         portalTableBody: document.getElementById("portalTableBody"),
         incidentList: document.getElementById("incidentList"),
       };
+
+      el.actionsFallbackLink.href = `https://github.com/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}`;
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -882,6 +1110,31 @@
         return "#";
       }
 
+      function updateNextScheduledIst() {
+        const nowMs = Date.now();
+        const istOffsetMs = 330 * 60 * 1000; // UTC+5:30
+        const istNow = new Date(nowMs + istOffsetMs);
+
+        // Regular cron */30 * * * * UTC hits :00 and :30 IST
+        const nextIst = new Date(istNow.getTime());
+        nextIst.setUTCSeconds(0, 0);
+        const mins = nextIst.getUTCMinutes();
+        if (mins < 30) {
+          nextIst.setUTCMinutes(30);
+        } else {
+          nextIst.setUTCHours(nextIst.getUTCHours() + 1, 0, 0, 0);
+        }
+
+        const hh = String(nextIst.getUTCHours()).padStart(2, "0");
+        const mm = String(nextIst.getUTCMinutes()).padStart(2, "0");
+        const diffSec = Math.max(0, Math.floor((nextIst.getTime() - istNow.getTime()) / 1000));
+        const remMin = String(Math.floor(diffSec / 60)).padStart(2, "0");
+        const remSec = String(diffSec % 60).padStart(2, "0");
+
+        el.nextScheduledIst.textContent = `${hh}:${mm} IST (${remMin}m ${remSec}s)`;
+        el.scheduleWindowText.textContent = `Next scheduled: ${hh}:${mm} IST (in ${remMin}m ${remSec}s)`;
+      }
+
       function normalizeStatus(raw) {
         if (raw === "ACTIVE" || raw === "MAINTENANCE" || raw === "INACTIVE") return raw;
         return "INACTIVE";
@@ -890,6 +1143,7 @@
       function formatStage(stage, status) {
         const key = stage || "initial";
         if (status !== "INACTIVE") {
+          if (key === "manual") return { text: "Manual Sweep", cls: "stage-fallback" };
           if (key === "fallback_2m") return { text: "Recovered (2m Fallback)", cls: "stage-fallback" };
           if (key === "retry_5m") return { text: "Recovered (+5m Retry)", cls: "stage-fallback" };
           if (key === "retry_10m") return { text: "Recovered (+10m Retry)", cls: "stage-fallback" };
@@ -1014,11 +1268,11 @@
       function buildSparklineSvg(sourceId) {
         const samples = state.historyBySource.get(sourceId);
         if (!samples || samples.length === 0) {
-          return '<span style="color: var(--text-dim); font-size: 0.76rem;">No history yet</span>';
+          return '<span style="color: var(--faint); font-size: 12px;">No history yet</span>';
         }
         const recent = samples.slice(-36);
         const width = 108;
-        const height = 24;
+        const height = 22;
         const maxLat = Math.max(1500, ...recent.map((s) => s.latency_ms || 0));
         const barW = Math.max(2, Math.floor((width - (recent.length - 1)) / recent.length));
         const gap = 1;
@@ -1041,7 +1295,7 @@
           })
           .join("");
 
-        return `<svg class="sparkline" width="${Math.max(width, recent.length * (barW + gap))}" height="${height}" viewBox="0 0 ${Math.max(width, recent.length * (barW + gap))} ${height}" aria-hidden="true">${bars}</svg>`;
+        return `<svg width="${Math.max(width, recent.length * (barW + gap))}" height="${height}" viewBox="0 0 ${Math.max(width, recent.length * (barW + gap))} ${height}" aria-hidden="true">${bars}</svg>`;
       }
 
       function showBanner(html, isError = false) {
@@ -1139,7 +1393,7 @@
 
         if (state.rows.length === 0) {
           el.portalTableBody.innerHTML =
-            '<tr><td colspan="8" class="empty-state">No probe records in <code>latest_status.csv</code> yet. Trigger the GitHub Actions workflow once to populate live data.</td></tr>';
+            '<tr><td colspan="8" class="empty-state">No probe records in <code>latest_status.csv</code> yet. Click <strong>Run All Sites Now</strong> above or wait for the next 30-minute run.</td></tr>';
           return;
         }
 
@@ -1164,9 +1418,9 @@
 
             return `
               <tr class="row-${escapeHtml(r.status)}">
-                <td><span class="country-badge">${escapeHtml(COUNTRY_FLAGS[r.country] || r.country)}</span></td>
+                <td><span class="country-tag">${escapeHtml(COUNTRY_FLAGS[r.country] || r.country)}</span></td>
                 <td>
-                  <a class="portal-title" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                  <a class="portal-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
                     ${escapeHtml(r.portal_name)} ↗
                   </a>
                   <span class="source-id">${escapeHtml(r.source_id)}</span>
@@ -1224,7 +1478,7 @@
             return `
               <div class="incident-item">
                 <div class="incident-left">
-                  <span class="country-badge">${escapeHtml(t.country)}</span>
+                  <span class="country-tag">${escapeHtml(t.country)}</span>
                   <strong>${escapeHtml(name)}</strong>
                   <span class="status-badge status-${escapeHtml(t.from)}">${escapeHtml(fromMeta.label)}</span>
                   <span>→</span>
@@ -1264,16 +1518,81 @@
 
           if (latestRows.length === 0) {
             showBanner(
-              "<strong>Waiting for initial probe data:</strong> Trigger <strong>Actions → 24/7 SEA Portal Availability Monitor → Run workflow</strong> to populate <code>latest_status.csv</code>."
+              "<strong>Waiting for initial probe data:</strong> Click <strong>Run All Sites Now</strong> above (or trigger the GitHub Actions workflow) to populate <code>latest_status.csv</code>."
             );
           } else {
             showBanner("");
           }
         } catch (err) {
           showBanner(
-            `<strong>Unable to load <code>./latest_status.csv</code>:</strong> ${escapeHtml(err.message)}. Ensure GitHub Pages is serving from the repository root (or run via local HTTP server).`,
+            `<strong>Unable to load <code>./latest_status.csv</code>:</strong> ${escapeHtml(err.message)}. Ensure GitHub Pages is serving from the repository root.`,
             true
           );
+        }
+      }
+
+      async function triggerManualSweep() {
+        const token = el.ghTokenInput.value.trim();
+        if (!token) {
+          el.manualStatusText.textContent =
+            "No PAT entered — opening GitHub Actions workflow page or enter a Fine-Grained PAT (Actions: Read & write) above.";
+          window.open(el.actionsFallbackLink.href, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        localStorage.setItem(TOKEN_STORAGE_KEY, token);
+        el.dispatchNowBtn.disabled = true;
+        el.manualStatusText.textContent = `Dispatching manual sweep on ${REPO_SLUG}...`;
+
+        try {
+          const resp = await fetch(
+            `https://api.github.com/repos/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+            {
+              method: "POST",
+              headers: {
+                Accept: "application/vnd.github+json",
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ ref: "main" }),
+            }
+          );
+
+          if (!resp.ok) {
+            const errText = await resp.text();
+            throw new Error(`GitHub API HTTP ${resp.status}: ${errText.slice(0, 180)}`);
+          }
+
+          el.manualStatusText.textContent =
+            "Manual sweep triggered! Scheduled 30m runs remain untouched. Polling GitHub Actions status...";
+
+          // Poll latest workflow_dispatch run status up to ~2 minutes
+          for (let i = 0; i < 18; i++) {
+            await new Promise((r) => setTimeout(r, 7000));
+            const runsResp = await fetch(
+              `https://api.github.com/repos/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=1&_t=${Date.now()}`,
+              {
+                headers: {
+                  Accept: "application/vnd.github+json",
+                  Authorization: `Bearer ${token}`,
+                },
+              }
+            );
+            if (!runsResp.ok) continue;
+            const data = await runsResp.json();
+            const run = data.workflow_runs?.[0];
+            if (run) {
+              el.manualStatusText.textContent = `Manual run #${run.run_number}: ${run.status}${run.conclusion ? ` (${run.conclusion})` : ""} — next regular scheduled run still active.`;
+              if (run.status === "completed") {
+                await loadData();
+                break;
+              }
+            }
+          }
+        } catch (err) {
+          el.manualStatusText.textContent = `Trigger failed: ${err.message}`;
+        } finally {
+          el.dispatchNowBtn.disabled = false;
         }
       }
 
@@ -1308,6 +1627,23 @@
         link.download = "sea_portal_status_export.csv";
         link.click();
         URL.revokeObjectURL(url);
+      }
+
+      el.manualRunToggleBtn.addEventListener("click", () => {
+        el.manualPanel.classList.toggle("open");
+      });
+
+      el.closeManualBtn.addEventListener("click", () => {
+        el.manualPanel.classList.remove("open");
+      });
+
+      el.dispatchNowBtn.addEventListener("click", triggerManualSweep);
+
+      const savedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
+      if (savedToken) {
+        el.ghTokenInput.value = savedToken;
+        el.manualStatusText.textContent =
+          "GitHub PAT loaded from browser storage — click 'Trigger Sweep Now' for an immediate 15-site check.";
       }
 
       el.countryFilters.addEventListener("click", (e) => {
@@ -1360,16 +1696,18 @@
 
       el.exportBtn.addEventListener("click", exportVisibleCsv);
 
-      const savedTheme = localStorage.getItem("sea_monitor_theme") || "dark";
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
       document.documentElement.setAttribute("data-theme", savedTheme);
       el.themeBtn.addEventListener("click", () => {
         const next =
-          document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("sea_monitor_theme", next);
+        localStorage.setItem(THEME_STORAGE_KEY, next);
       });
 
+      updateNextScheduledIst();
       setInterval(() => {
+        updateNextScheduledIst();
         if (state.pollingPaused) return;
         state.countdown -= 1;
         if (state.countdown <= 0) {

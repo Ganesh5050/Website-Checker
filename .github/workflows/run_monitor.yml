@@ -16,8 +16,10 @@ on:
 permissions:
   contents: write
 
+# Keep scheduled (:00/:30 IST) and manual triggers in separate concurrency groups
+# so a manual check at e.g. 12:29 runs immediately without blocking or cancelling 12:30.
 concurrency:
-  group: sea-portal-monitor
+  group: sea-portal-monitor-${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +29,7 @@ jobs:
 
     env:
       ALLOW_TLS_FALLBACK: ${{ inputs.allow_tls_fallback == true && 'true' || 'false' }}
+      WAVE0_STAGE: ${{ github.event_name == 'schedule' && 'initial' || 'manual' }}
 
     steps:
       - name: Checkout repository
@@ -47,7 +50,7 @@ jobs:
       - name: Wave 0 — Full 15-portal check (45s timeout, 2m fallback) & publish
         id: wave0
         run: |
-          ARGS=(--timeout 45 --fallback-timeout 120 --fallback-wait 120 --retry-stage initial --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
+          ARGS=(--timeout 45 --fallback-timeout 120 --fallback-wait 120 --retry-stage "$WAVE0_STAGE" --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
           if [ "$ALLOW_TLS_FALLBACK" = "true" ]; then
             ARGS+=(--allow-tls-fallback)
           fi
@@ -56,12 +59,17 @@ jobs:
           git add latest_status.csv history.csv
           if ! git diff --staged --quiet; then
             IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
-            git commit -m "[skip ci] chore(monitor): initial sweep (${IST_NOW})"
-            for attempt in 1 2 3; do
+            git commit -m "[skip ci] chore(monitor): ${WAVE0_STAGE} sweep (${IST_NOW})"
+            for attempt in 1 2 3 4 5; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 break
               fi
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" || {
+                git rebase --abort || true
+                git fetch origin "${GITHUB_REF_NAME}"
+                git reset --soft "origin/${GITHUB_REF_NAME}"
+                git commit -m "[skip ci] chore(monitor): ${WAVE0_STAGE} sweep (${IST_NOW})" || true
+              }
               sleep 2
             done
           fi
@@ -83,11 +91,16 @@ jobs:
           if ! git diff --staged --quiet; then
             IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
             git commit -m "[skip ci] chore(monitor): down retry +5m (${IST_NOW})"
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 break
               fi
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" || {
+                git rebase --abort || true
+                git fetch origin "${GITHUB_REF_NAME}"
+                git reset --soft "origin/${GITHUB_REF_NAME}"
+                git commit -m "[skip ci] chore(monitor): down retry +5m (${IST_NOW})" || true
+              }
               sleep 2
             done
           fi
@@ -109,11 +122,16 @@ jobs:
           if ! git diff --staged --quiet; then
             IST_NOW=$(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST')
             git commit -m "[skip ci] chore(monitor): confirm completely down +10m (${IST_NOW})"
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 break
               fi
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+              git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" || {
+                git rebase --abort || true
+                git fetch origin "${GITHUB_REF_NAME}"
+                git reset --soft "origin/${GITHUB_REF_NAME}"
+                git commit -m "[skip ci] chore(monitor): confirm completely down +10m (${IST_NOW})" || true
+              }
               sleep 2
             done
           fi
