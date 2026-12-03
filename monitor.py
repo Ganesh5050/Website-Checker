@@ -386,8 +386,17 @@ def _single_attempt(
             target.url, timeout=timeout, verify_tls=True
         )
     except urllib.error.URLError as exc:
-        if allow_tls_fallback and isinstance(exc.reason, ssl.SSLError):
-            tls_note = "TLS cert unverified"
+        missing_intermediate = (
+            isinstance(exc.reason, ssl.SSLCertVerificationError)
+            and "unable to get local issuer certificate"
+            in (exc.reason.verify_message or "").lower()
+        )
+        if isinstance(exc.reason, ssl.SSLError) and (allow_tls_fallback or missing_intermediate):
+            tls_note = (
+                "TLS intermediate chain incomplete"
+                if missing_intermediate
+                else "TLS cert unverified"
+            )
             try:
                 http_code, reason, final_url, body_text = _execute_http_get(
                     target.url, timeout=timeout, verify_tls=False
