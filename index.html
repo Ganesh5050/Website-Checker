@@ -1000,8 +1000,8 @@
     </section>
 
     <footer class="footer">
-      <span>Pure Python 3.10+ · GitHub Actions + GitHub Pages</span>
-      <span>Strictly IST (UTC+5:30) · Auto-polls CSV every 60s</span>
+      <span>Pure Python 3.10+ · GitHub Actions + Vercel / GitHub Pages</span>
+      <span id="dataSourceBadge">Strictly IST (UTC+5:30) · Auto-polls CSV every 60s</span>
     </footer>
   </main>
 
@@ -1492,19 +1492,79 @@
           .join("");
       }
 
-      async function fetchCsv(path) {
-        const resp = await fetch(`${path}?_t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status} fetching ${path}`);
+      function isSameOriginCsvHost() {
+        const host = window.location.hostname;
+        return (
+          host.endsWith(".github.io") ||
+          host === "localhost" ||
+          host === "127.0.0.1" ||
+          host === "[::1]" ||
+          window.location.protocol === "file:"
+        );
+      }
+
+      function setDataSourceBadge(label) {
+        const badge = document.getElementById("dataSourceBadge");
+        if (badge) {
+          badge.textContent = `Data: ${label} · Strictly IST (UTC+5:30) · Auto-polls 60s`;
         }
-        return parseCsv(await resp.text());
+      }
+
+      async function fetchCsv(filename) {
+        const bust = `?_t=${Date.now()}`;
+        if (isSameOriginCsvHost()) {
+          const resp = await fetch(`./${filename}${bust}`, { cache: "no-store" });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ./${filename}`);
+          setDataSourceBadge("Same-origin CSV");
+          return parseCsv(await resp.text());
+        }
+
+        const token = localStorage.getItem(TOKEN_STORAGE_KEY)?.trim();
+        if (token) {
+          try {
+            const apiResp = await fetch(
+              `https://api.github.com/repos/${REPO_SLUG}/contents/${filename}?ref=main&_t=${Date.now()}`,
+              {
+                headers: {
+                  Accept: "application/vnd.github.raw+json",
+                  Authorization: `Bearer ${token}`,
+                },
+                cache: "no-store",
+              }
+            );
+            if (apiResp.ok) {
+              setDataSourceBadge("GitHub API (main, uncached)");
+              return parseCsv(await apiResp.text());
+            }
+          } catch {
+            // Fall through to public raw.githubusercontent.com
+          }
+        }
+
+        try {
+          const rawUrl = `https://raw.githubusercontent.com/${REPO_SLUG}/main/${filename}${bust}`;
+          const rawResp = await fetch(rawUrl, { cache: "no-store" });
+          if (rawResp.ok) {
+            setDataSourceBadge("GitHub Raw (main)");
+            return parseCsv(await rawResp.text());
+          }
+        } catch {
+          // Fall back to same-origin CSV if GitHub Raw is unreachable
+        }
+
+        const localResp = await fetch(`./${filename}${bust}`, { cache: "no-store" });
+        if (!localResp.ok) {
+          throw new Error(`HTTP ${localResp.status} fetching ${filename}`);
+        }
+        setDataSourceBadge("Vercel static snapshot");
+        return parseCsv(await localResp.text());
       }
 
       async function loadData() {
         try {
           const [latestRows, historyRows] = await Promise.all([
-            fetchCsv("./latest_status.csv"),
-            fetchCsv("./history.csv").catch(() => []),
+            fetchCsv("latest_status.csv"),
+            fetchCsv("history.csv").catch(() => []),
           ]);
 
           state.rows = latestRows;
@@ -1525,7 +1585,7 @@
           }
         } catch (err) {
           showBanner(
-            `<strong>Unable to load <code>./latest_status.csv</code>:</strong> ${escapeHtml(err.message)}. Ensure GitHub Pages is serving from the repository root.`,
+            `<strong>Unable to load <code>latest_status.csv</code>:</strong> ${escapeHtml(err.message)}. Ensure the repository is public (or save a GitHub PAT in Run All Sites Now).`,
             true
           );
         }
