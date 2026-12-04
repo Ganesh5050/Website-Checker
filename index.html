@@ -1761,7 +1761,10 @@
                 ${buildCardBars(r.source_id)}
 
                 <div class="card-footer">
-                  <span class="stage-pill ${stageInfo.cls}" style="margin-top:0;">${escapeHtml(stageInfo.text)}</span>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="stage-pill ${stageInfo.cls}" style="margin-top:0;">${escapeHtml(stageInfo.text)}</span>
+                    ${r.status === "ACTIVE" && lat >= 30000 ? '<span class="stage-pill" style="margin-top:0; color:var(--maint); border-color:var(--maint-border);">Slow (30s+)</span>' : ""}
+                  </div>
                   <span class="card-cta">View Fetch Data →</span>
                 </div>
               </article>

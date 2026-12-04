@@ -475,6 +475,8 @@ def probe_portal(
 
     # Maintenance or Active requires no fallback/retry
     if status in ("ACTIVE", "MAINTENANCE"):
+        if status == "ACTIVE" and latency_ms >= 30000:
+            detail = f"{detail} (High latency: {latency_ms / 1000:.1f}s)"
         return ProbeResult(
             country=target.country,
             source_id=target.source_id,
