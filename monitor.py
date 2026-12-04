@@ -491,8 +491,8 @@ def probe_portal(
             detail=detail,
         )
 
-    # In retry_5m / retry_10m waves, probe once with extended timeout unless fallback_timeout <= 0
-    if stage_prefix != "initial":
+    # In retry_5m / retry_10m waves, probe once with extended timeout
+    if stage_prefix in ("retry_5m", "retry_10m"):
         return ProbeResult(
             country=target.country,
             source_id=target.source_id,
