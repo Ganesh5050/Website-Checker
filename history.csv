@@ -75,3 +75,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-05 01:42 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,92093,manual
 2026-12-05 01:42 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2008,manual
 2026-12-05 01:42 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,3030,manual
+2026-12-05 01:48 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1068,retry_5m
+2026-12-05 01:48 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,603,retry_5m
+2026-12-05 01:48 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242537,retry_5m
+2026-12-05 01:48 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,4405,retry_5m
