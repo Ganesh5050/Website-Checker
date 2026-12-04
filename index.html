@@ -527,6 +527,229 @@
       border-color: var(--blue);
     }
 
+    .sort-select {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--ink);
+      font: 500 13px/1.3 var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      border-color: var(--blue);
+    }
+
+    /* 3-Column Portal Card Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portal-card {
+      background: var(--raised);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-card:hover {
+      border-color: var(--line);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .portal-card.card-ACTIVE { border-top: 3px solid var(--active); }
+    .portal-card.card-MAINTENANCE { border-top: 3px solid var(--maint); }
+    .portal-card.card-INACTIVE { border-top: 3px solid var(--down); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title-block h3 {
+      margin: 0;
+      font: 600 16px/1.25 var(--display);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      font: 500 12.5px/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-bars {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 3px;
+      height: 16px;
+      align-items: end;
+    }
+
+    .card-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--rule);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-cta {
+      color: var(--blue);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Fetch Detail Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 13, 18, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font: 600 20px/1.2 var(--display);
+      letter-spacing: -0.025em;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-box {
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .detail-box-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-box-val {
+      margin-top: 4px;
+      font: 500 13px/1.4 var(--mono);
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .history-mini {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--wash);
+      border: 1px solid var(--rule);
+      font: 400 12px/1.2 var(--mono);
+    }
+
     /* Table */
     .table-card {
       background: var(--raised);
@@ -964,31 +1187,35 @@
           aria-label="Search portals"
         />
       </div>
+
+      <select class="sort-select" id="sortSelect" aria-label="Sort portals">
+        <option value="default:asc">Sort: Default Order</option>
+        <option value="status:desc">Sort: Down / Maintenance First</option>
+        <option value="status:asc">Sort: Active First</option>
+        <option value="latency_ms:desc">Sort: Latency (Slowest)</option>
+        <option value="latency_ms:asc">Sort: Latency (Fastest)</option>
+        <option value="uptime_7d:asc">Sort: 7d Uptime (Lowest)</option>
+        <option value="portal_name:asc">Sort: Name (A–Z)</option>
+        <option value="country:asc">Sort: Country</option>
+      </select>
     </section>
 
-    <section class="table-card" aria-label="Portal Availability Table">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th class="sortable" data-sort="country">Country ↕</th>
-              <th class="sortable" data-sort="portal_name">Portal &amp; Source ID ↕</th>
-              <th class="sortable" data-sort="status">Status &amp; Retry Stage ↕</th>
-              <th class="sortable" data-sort="http_code">HTTP ↕</th>
-              <th class="sortable" data-sort="latency_ms">Latency ↕</th>
-              <th class="sortable" data-sort="uptime_7d">7d Uptime &amp; Trend ↕</th>
-              <th>Diagnostic Detail</th>
-              <th>Checked At (IST)</th>
-            </tr>
-          </thead>
-          <tbody id="portalTableBody">
-            <tr>
-              <td colspan="8" class="empty-state">Loading latest_status.csv…</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="portal-grid" id="portalGrid" aria-label="Portal Availability Cards">
+      <div class="empty-state" style="grid-column: 1 / -1;">Loading latest_status.csv…</div>
     </section>
+
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">Portal Fetch Details</h2>
+            <span class="source-id" id="modalSourceId"></span>
+          </div>
+          <button class="btn" id="closeModalBtn" type="button">✕ Close</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
 
     <section class="panel">
       <div class="panel-head">
@@ -1088,7 +1315,13 @@
         countryFilters: document.getElementById("countryFilters"),
         statusFilters: document.getElementById("statusFilters"),
         searchInput: document.getElementById("searchInput"),
-        portalTableBody: document.getElementById("portalTableBody"),
+        sortSelect: document.getElementById("sortSelect"),
+        portalGrid: document.getElementById("portalGrid"),
+        detailModal: document.getElementById("detailModal"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalSourceId: document.getElementById("modalSourceId"),
+        modalBody: document.getElementById("modalBody"),
         incidentList: document.getElementById("incidentList"),
       };
 
@@ -1393,18 +1626,105 @@
         return "var(--down)";
       }
 
+      function buildCardBars(sourceId) {
+        const samples = state.historyBySource.get(sourceId) || [];
+        const recent = samples.slice(-24);
+        const padCount = Math.max(0, 24 - recent.length);
+        const colorMap = {
+          ACTIVE: "var(--active)",
+          MAINTENANCE: "var(--maint)",
+          INACTIVE: "var(--down)",
+        };
+        const emptyBars = Array.from({ length: padCount }, () => '<span class="card-bar"></span>').join("");
+        const dataBars = recent
+          .map((s) => {
+            const bg = colorMap[s.status] || "var(--down)";
+            const tip = `${s.checked_at_ist}: ${s.status} (${formatLatency(s.latency_ms)})`;
+            return `<span class="card-bar" style="background:${bg};" title="${escapeHtml(tip)}"></span>`;
+          })
+          .join("");
+        return `<div class="card-bars" aria-hidden="true">${emptyBars}${dataBars}</div>`;
+      }
+
+      function openDetailModal(sourceId) {
+        const row = state.rows.find((r) => r.source_id === sourceId);
+        if (!row) return;
+        const meta = STATUS_META[row.status] || STATUS_META.INACTIVE;
+        const stageInfo = formatStage(row.retry_stage, row.status);
+        const httpNum = Number(row.http_code || 0);
+        const httpDisplay = httpNum > 0 ? `HTTP ${httpNum}` : "ERR / Timeout";
+        const lat = Number(row.latency_ms || 0);
+        const uptime = getPortalUptimePct(row.source_id);
+        const uptimeStr = uptime !== null ? `${uptime.toFixed(1)}%` : "—";
+        const samples = (state.historyBySource.get(sourceId) || []).slice(-12).reverse();
+
+        el.modalTitle.textContent = row.portal_name;
+        el.modalSourceId.textContent = `${row.country} · ${row.source_id}`;
+
+        const historyHtml = samples.length
+          ? samples
+              .map((s) => {
+                const sm = STATUS_META[s.status] || STATUS_META.INACTIVE;
+                return `
+                  <div class="history-row">
+                    <span>${escapeHtml(s.checked_at_ist)}</span>
+                    <span class="status-badge status-${escapeHtml(s.status)}">${sm.icon} ${escapeHtml(sm.label)}</span>
+                    <span>${s.http_code > 0 ? `HTTP ${s.http_code}` : "ERR"} · ${escapeHtml(formatLatency(s.latency_ms))}</span>
+                  </div>
+                `;
+              })
+              .join("")
+          : '<div class="panel-muted">No historical checks recorded yet.</div>';
+
+        el.modalBody.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <span class="status-badge status-${escapeHtml(row.status)}">${meta.icon} ${escapeHtml(meta.label)}</span>
+              <span class="stage-pill ${stageInfo.cls}">${escapeHtml(stageInfo.text)}</span>
+            </div>
+            <a class="btn btn-blue" href="${escapeHtml(safeUrl(row.url))}" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">HTTP &amp; Latency</div>
+              <div class="detail-box-val">${escapeHtml(httpDisplay)} · ${escapeHtml(formatLatency(lat))}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">Checked At (IST) &amp; 7d Uptime</div>
+              <div class="detail-box-val">${escapeHtml(row.checked_at_ist || "—")} · ${escapeHtml(uptimeStr)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">Target URL</div>
+              <div class="detail-box-val">${escapeHtml(row.url)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">Final URL</div>
+              <div class="detail-box-val">${escapeHtml(row.final_url || row.url)}</div>
+            </div>
+          </div>
+          <div class="detail-box" style="margin-bottom:16px;">
+            <div class="detail-box-label">Diagnostic Detail</div>
+            <div class="detail-box-val">${escapeHtml(row.detail || "—")}</div>
+          </div>
+          <div class="detail-box-label">Recent Fetch History (Latest 12)</div>
+          <div class="history-mini">${historyHtml}</div>
+        `;
+
+        el.detailModal.classList.add("open");
+      }
+
       function renderTable() {
         const filtered = getFilteredRows();
 
         if (state.rows.length === 0) {
-          el.portalTableBody.innerHTML =
-            '<tr><td colspan="8" class="empty-state">No probe records in <code>latest_status.csv</code> yet. Click <strong>Run All Sites Now</strong> above or wait for the next 30-minute run.</td></tr>';
+          el.portalGrid.innerHTML =
+            '<div class="empty-state" style="grid-column: 1 / -1;">No probe records in <code>latest_status.csv</code> yet. Click <strong>Run All Sites Now</strong> above or wait for the next 30-minute run.</div>';
           return;
         }
 
         if (filtered.length === 0) {
-          el.portalTableBody.innerHTML =
-            '<tr><td colspan="8" class="empty-state">No portals match your active filters.</td></tr>';
+          el.portalGrid.innerHTML =
+            '<div class="empty-state" style="grid-column: 1 / -1;">No portals match your active filters.</div>';
           return;
         }
 
@@ -1412,56 +1732,44 @@
           .map((r) => {
             const meta = STATUS_META[r.status] || STATUS_META.INACTIVE;
             const httpNum = Number(r.http_code || 0);
-            const httpDisplay = httpNum > 0 ? String(httpNum) : "ERR";
+            const httpDisplay = httpNum > 0 ? `HTTP ${httpNum}` : "ERR";
             const lat = Number(r.latency_ms || 0);
-            const barWidth = Math.min(100, Math.max(8, Math.round((lat / 45000) * 100)));
             const uptime = getPortalUptimePct(r.source_id);
             const uptimeStr = uptime !== null ? `${uptime.toFixed(1)}%` : "—";
-            const redirected = r.final_url && r.final_url !== r.url;
-            const href = safeUrl(r.url);
             const stageInfo = formatStage(r.retry_stage, r.status);
 
             return `
-              <tr class="row-${escapeHtml(r.status)}">
-                <td><span class="country-tag">${escapeHtml(COUNTRY_FLAGS[r.country] || r.country)}</span></td>
-                <td>
-                  <a class="portal-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
-                    ${escapeHtml(r.portal_name)} ↗
-                  </a>
+              <article class="portal-card card-${escapeHtml(r.status)}" data-source-id="${escapeHtml(r.source_id)}" tabindex="0" role="button" aria-label="View fetch details for ${escapeHtml(r.portal_name)}">
+                <div class="card-top">
+                  <div class="card-badges">
+                    <span class="country-tag">${escapeHtml(COUNTRY_FLAGS[r.country] || r.country)}</span>
+                    <span class="http-pill">${escapeHtml(httpDisplay)}</span>
+                  </div>
+                  <span class="status-badge status-${escapeHtml(r.status)}">${meta.icon} ${escapeHtml(meta.label)}</span>
+                </div>
+
+                <div class="card-title-block">
+                  <h3>${escapeHtml(r.portal_name)}</h3>
                   <span class="source-id">${escapeHtml(r.source_id)}</span>
-                  ${redirected ? `<span class="redirect-note">↪ ${escapeHtml(r.final_url)}</span>` : ""}
-                </td>
-                <td>
-                  <div>
-                    <span class="status-badge status-${escapeHtml(r.status)}">
-                      ${meta.icon} ${escapeHtml(meta.label)}
-                    </span>
-                  </div>
-                  <span class="stage-pill ${stageInfo.cls}">${escapeHtml(stageInfo.text)}</span>
-                </td>
-                <td><span class="http-pill">${escapeHtml(httpDisplay)}</span></td>
-                <td>
-                  <div class="latency-wrap">
-                    <span class="latency-num">${escapeHtml(formatLatency(lat))}</span>
-                    <div class="latency-bar-bg">
-                      <div class="latency-bar-fill" style="width:${barWidth}%; background:${latencyColor(lat)};"></div>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="uptime-cell">
-                    <span class="uptime-pct">${escapeHtml(uptimeStr)}</span>
-                    ${buildSparklineSvg(r.source_id)}
-                  </div>
-                </td>
-                <td class="detail-text">${escapeHtml(r.detail || "—")}</td>
-                <td class="ts-cell">${escapeHtml(r.checked_at_ist || "—")}</td>
-              </tr>
+                </div>
+
+                <div class="card-metrics">
+                  <span>Latency: <strong style="color:${latencyColor(lat)};">${escapeHtml(formatLatency(lat))}</strong></span>
+                  <span>7d Uptime: <strong>${escapeHtml(uptimeStr)}</strong></span>
+                </div>
+
+                ${buildCardBars(r.source_id)}
+
+                <div class="card-footer">
+                  <span class="stage-pill ${stageInfo.cls}" style="margin-top:0;">${escapeHtml(stageInfo.text)}</span>
+                  <span class="card-cta">View Fetch Data →</span>
+                </div>
+              </article>
             `;
           })
           .join("");
 
-        el.portalTableBody.innerHTML = html;
+        el.portalGrid.innerHTML = html;
       }
 
       function renderTransitions() {
@@ -1734,17 +2042,34 @@
         renderTable();
       });
 
-      document.querySelectorAll("thead th.sortable").forEach((th) => {
-        th.addEventListener("click", () => {
-          const key = th.dataset.sort;
-          if (state.sortKey === key) {
-            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-          } else {
-            state.sortKey = key;
-            state.sortDir = "asc";
+      el.sortSelect.addEventListener("change", (e) => {
+        const [key, dir] = e.target.value.split(":");
+        state.sortKey = key || "default";
+        state.sortDir = dir || "asc";
+        renderTable();
+      });
+
+      el.portalGrid.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-source-id]");
+        if (card) openDetailModal(card.dataset.sourceId);
+      });
+
+      el.portalGrid.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest("[data-source-id]");
+          if (card) {
+            e.preventDefault();
+            openDetailModal(card.dataset.sourceId);
           }
-          renderTable();
-        });
+        }
+      });
+
+      el.closeModalBtn.addEventListener("click", () => {
+        el.detailModal.classList.remove("open");
+      });
+
+      el.detailModal.addEventListener("click", (e) => {
+        if (e.target === el.detailModal) el.detailModal.classList.remove("open");
       });
 
       el.refreshBtn.addEventListener("click", () => {
