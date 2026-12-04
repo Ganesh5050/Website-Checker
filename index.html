@@ -1032,6 +1032,10 @@
       };
 
       function detectRepoSlug() {
+        const paramRepo = new URLSearchParams(window.location.search).get("repo");
+        if (paramRepo && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(paramRepo.trim())) {
+          return paramRepo.trim();
+        }
         const host = window.location.hostname;
         const parts = window.location.pathname.split("/").filter(Boolean);
         if (host.endsWith(".github.io") && parts.length >= 1) {
