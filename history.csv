@@ -583,3 +583,5 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-05 13:22 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,20,fallback_2m
 2026-12-05 13:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240179,retry_5m
 2026-12-05 13:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,376,retry_5m
+2026-12-05 13:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240296,retry_10m
+2026-12-05 13:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,35,retry_10m
