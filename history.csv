@@ -401,3 +401,5 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-05 09:22 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,25,fallback_2m
 2026-12-05 09:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240769,retry_5m
 2026-12-05 09:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,426,retry_5m
+2026-12-05 09:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240132,retry_10m
+2026-12-05 09:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,325,retry_10m
