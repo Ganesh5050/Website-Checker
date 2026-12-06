@@ -1219,11 +1219,11 @@
 
     <section class="panel">
       <div class="panel-head">
-        <h2>Recent Status Transitions</h2>
-        <span class="panel-muted">Derived from 7-day history.csv</span>
+        <h2>Downtime Log (Start → Completed)</h2>
+        <span class="panel-muted">First down timestamp preserved until resolved · 7-day history.csv</span>
       </div>
       <div class="incident-list" id="incidentList">
-        <div class="panel-muted">Loading historical transitions…</div>
+        <div class="panel-muted">Loading downtime log…</div>
       </div>
     </section>
 
@@ -1459,6 +1459,23 @@
         return records;
       }
 
+      function parseIstMs(istStr) {
+        const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) IST$/.exec((istStr || "").trim());
+        if (!m) return null;
+        return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - 330 * 60 * 1000;
+      }
+
+      function formatDuration(startIst, endIst) {
+        const sMs = parseIstMs(startIst);
+        const eMs = endIst === "Ongoing" ? Date.now() : parseIstMs(endIst);
+        if (sMs === null || eMs === null) return "—";
+        const mins = Math.max(0, Math.round((eMs - sMs) / 60000));
+        if (mins < 60) return `${mins}m`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? `${h}h ${m}m` : `${h}h`;
+      }
+
       function computeHistoryMetrics(historyRows) {
         const bySource = new Map();
         for (const row of historyRows) {
@@ -1476,24 +1493,32 @@
           });
         }
 
-        const transitions = [];
+        const incidents = [];
         for (const [sid, samples] of bySource.entries()) {
-          for (let i = 1; i < samples.length; i++) {
-            if (samples[i].status !== samples[i - 1].status) {
-              transitions.push({
-                source_id: sid,
-                country: samples[i].country,
-                from: samples[i - 1].status,
-                to: samples[i].status,
-                at: samples[i].checked_at_ist,
-                stage: samples[i].retry_stage,
-              });
+          let openIncident = null;
+          for (const s of samples) {
+            if (s.status === "INACTIVE") {
+              if (!openIncident) {
+                openIncident = {
+                  source_id: sid,
+                  country: s.country,
+                  started_at: s.checked_at_ist,
+                  ended_at: "Ongoing",
+                };
+              }
+            } else if (openIncident) {
+              openIncident.ended_at = s.checked_at_ist;
+              incidents.push(openIncident);
+              openIncident = null;
             }
+          }
+          if (openIncident) {
+            incidents.push(openIncident);
           }
         }
 
-        transitions.sort((a, b) => b.at.localeCompare(a.at));
-        return { bySource, transitions };
+        incidents.sort((a, b) => b.started_at.localeCompare(a.started_at));
+        return { bySource, transitions: incidents };
       }
 
       function getPortalUptimePct(sourceId) {
@@ -1764,8 +1789,9 @@
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     <span class="stage-pill ${stageInfo.cls}" style="margin-top:0;">${escapeHtml(stageInfo.text)}</span>
                     ${r.status === "ACTIVE" && lat >= 30000 ? '<span class="stage-pill" style="margin-top:0; color:var(--maint); border-color:var(--maint-border);">Slow (30s+)</span>' : ""}
+                    <span class="ts-cell" style="font-size:11px;">${escapeHtml(r.checked_at_ist || "")}</span>
                   </div>
-                  <span class="card-cta">View Fetch Data →</span>
+                  <span class="card-cta">Fetch Data →</span>
                 </div>
               </article>
             `;
@@ -1777,31 +1803,28 @@
 
       function renderTransitions() {
         const portalMap = new Map(state.rows.map((r) => [r.source_id, r.portal_name]));
-        const items = state.transitions.slice(0, 12);
+        const items = state.transitions.slice(0, 15);
 
         if (items.length === 0) {
           el.incidentList.innerHTML =
-            '<div class="panel-muted">No status transitions recorded in the current 7-day history window.</div>';
+            '<div class="panel-muted">No downtime incidents recorded in the current 7-day history window.</div>';
           return;
         }
 
         el.incidentList.innerHTML = items
-          .map((t) => {
-            const name = portalMap.get(t.source_id) || t.source_id;
-            const fromMeta = STATUS_META[t.from] || { label: t.from };
-            const toMeta = STATUS_META[t.to] || { label: t.to };
-            const stageInfo = formatStage(t.stage, t.to);
+          .map((inc) => {
+            const name = portalMap.get(inc.source_id) || inc.source_id;
+            const isOngoing = inc.ended_at === "Ongoing";
+            const dur = formatDuration(inc.started_at, inc.ended_at);
             return `
               <div class="incident-item">
                 <div class="incident-left">
-                  <span class="country-tag">${escapeHtml(t.country)}</span>
+                  <span class="country-tag">${escapeHtml(inc.country)}</span>
                   <strong>${escapeHtml(name)}</strong>
-                  <span class="status-badge status-${escapeHtml(t.from)}">${escapeHtml(fromMeta.label)}</span>
-                  <span>→</span>
-                  <span class="status-badge status-${escapeHtml(t.to)}">${escapeHtml(toMeta.label)}</span>
-                  <span class="stage-pill ${stageInfo.cls}">${escapeHtml(stageInfo.text)}</span>
+                  <span class="status-badge ${isOngoing ? "status-INACTIVE" : "status-ACTIVE"}">${isOngoing ? "✕ Ongoing Down" : "● Resolved"}</span>
+                  <span class="stage-pill">Duration: ${escapeHtml(dur)}</span>
                 </div>
-                <span class="ts-cell">${escapeHtml(t.at)}</span>
+                <span class="ts-cell">Started: ${escapeHtml(inc.started_at)} → Completed: ${escapeHtml(inc.ended_at)}</span>
               </div>
             `;
           })

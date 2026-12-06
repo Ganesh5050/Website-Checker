@@ -192,7 +192,156 @@ function syncLatestCsvToSheet() {
   }
 
   sheet.autoResizeColumns(1, rows[0].length);
+  syncDowntimeLogSheet_(ss, cfg, rows);
   appendSchedulerLog_(nowIst, "sync_sheet", cfg.repoSlug, "OK", "Synced " + (rows.length - 1) + " portals");
+}
+
+function fetchRepoCsv_(cfg, filename) {
+  if (cfg.ghPat) {
+    const apiUrl =
+      "https://api.github.com/repos/" +
+      cfg.repoSlug +
+      "/contents/" +
+      filename +
+      "?ref=" +
+      encodeURIComponent(cfg.branch);
+    const apiResp = UrlFetchApp.fetch(apiUrl, {
+      method: "get",
+      muteHttpExceptions: true,
+      headers: {
+        Accept: "application/vnd.github.raw+json",
+        Authorization: "Bearer " + cfg.ghPat,
+        "User-Agent": "SEA-Portal-Monitor-GAS",
+      },
+    });
+    if (apiResp.getResponseCode() === 200) {
+      return apiResp.getContentText();
+    }
+  }
+  const rawUrl =
+    "https://raw.githubusercontent.com/" +
+    cfg.repoSlug +
+    "/" +
+    encodeURIComponent(cfg.branch) +
+    "/" +
+    filename +
+    "?_t=" +
+    Date.now();
+  const rawResp = UrlFetchApp.fetch(rawUrl, { method: "get", muteHttpExceptions: true });
+  return rawResp.getResponseCode() === 200 ? rawResp.getContentText() : "";
+}
+
+function parseIstDateMs_(istStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) IST$/.exec(String(istStr || "").trim());
+  if (!m) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - 330 * 60 * 1000;
+}
+
+function formatDurationIst_(startIst, endIst) {
+  const sMs = parseIstDateMs_(startIst);
+  const eMs = endIst === "Ongoing" ? Date.now() : parseIstDateMs_(endIst);
+  if (sMs === null || eMs === null) return "—";
+  const mins = Math.max(0, Math.round((eMs - sMs) / 60000));
+  if (mins < 60) return mins + "m";
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m > 0 ? h + "h " + m + "m" : h + "h";
+}
+
+function syncDowntimeLogSheet_(ss, cfg, latestRows) {
+  const histText = fetchRepoCsv_(cfg, "history.csv");
+  if (!histText) return;
+  const histRows = Utilities.parseCsv(histText);
+  if (!histRows || histRows.length < 2) return;
+
+  const portalNames = {};
+  if (latestRows && latestRows.length > 1) {
+    const sidIdx = latestRows[0].indexOf("source_id");
+    const nameIdx = latestRows[0].indexOf("portal_name");
+    for (let i = 1; i < latestRows.length; i++) {
+      portalNames[latestRows[i][sidIdx]] = latestRows[i][nameIdx];
+    }
+  }
+
+  const hHead = histRows[0];
+  const tsIdx = hHead.indexOf("checked_at_ist");
+  const cIdx = hHead.indexOf("country");
+  const sIdx = hHead.indexOf("source_id");
+  const stIdx = hHead.indexOf("status");
+
+  const bySource = {};
+  for (let i = 1; i < histRows.length; i++) {
+    const r = histRows[i];
+    const sid = r[sIdx];
+    if (!sid) continue;
+    if (!bySource[sid]) bySource[sid] = [];
+    bySource[sid].push({
+      ts: r[tsIdx],
+      country: r[cIdx],
+      status: r[stIdx],
+    });
+  }
+
+  const incidents = [];
+  Object.keys(bySource).forEach(function (sid) {
+    let open = null;
+    bySource[sid].forEach(function (s) {
+      if (s.status === "INACTIVE") {
+        if (!open) {
+          open = {
+            country: s.country,
+            portal: portalNames[sid] || sid,
+            sid: sid,
+            started: s.ts,
+            ended: "Ongoing",
+            state: "Ongoing",
+          };
+        }
+      } else if (open) {
+        open.ended = s.ts;
+        open.state = "Resolved";
+        incidents.push(open);
+        open = null;
+      }
+    });
+    if (open) incidents.push(open);
+  });
+
+  incidents.sort(function (a, b) {
+    return b.started.localeCompare(a.started);
+  });
+
+  const out = [
+    ["Country", "Portal Name", "Source ID", "Downtime Started (IST)", "Downtime Completed (IST)", "Duration", "State"]
+  ];
+  incidents.forEach(function (inc) {
+    out.push([
+      inc.country,
+      inc.portal,
+      inc.sid,
+      inc.started,
+      inc.ended,
+      formatDurationIst_(inc.started, inc.ended),
+      inc.state,
+    ]);
+  });
+
+  const downSheet = getOrCreateSheet_(ss, "Downtime Log");
+  downSheet.clearContents();
+  downSheet.clearFormats();
+  downSheet.getRange(1, 1, out.length, out[0].length).setValues(out);
+  downSheet.setFrozenRows(1);
+  downSheet.getRange(1, 1, 1, out[0].length).setFontWeight("bold").setBackground("#f5f6f8");
+
+  for (let r = 2; r <= out.length; r++) {
+    const stateCell = downSheet.getRange(r, 7);
+    if (out[r - 1][6] === "Ongoing") {
+      stateCell.setBackground("#fef3f2").setFontColor("#d92d20").setFontWeight("bold");
+    } else {
+      stateCell.setBackground("#ecfdf5").setFontColor("#059669").setFontWeight("bold");
+    }
+  }
+  downSheet.autoResizeColumns(1, out[0].length);
 }
 
 function setup30MinTriggers() {
