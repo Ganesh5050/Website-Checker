@@ -2223,3 +2223,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-07 01:33 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,3473,retry_5m
 2026-12-07 01:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,243156,retry_5m
 2026-12-07 01:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2969,retry_5m
+2026-12-07 01:47 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,965,retry_10m
+2026-12-07 01:47 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,726,retry_10m
+2026-12-07 01:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240456,retry_10m
+2026-12-07 01:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2709,retry_10m
