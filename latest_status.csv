@@ -11,6 +11,6 @@ PHL,verify_with_source_phl_philsys,PhilSys PSA eVerify,https://verify.philsys.go
 PHL,verify_with_source_phl_nbi,NBI Clearance,https://clearance.nbi.gov.ph/,ACTIVE,200,1346,2026-12-07 08:52 IST,https://clearance.nbi.gov.ph/,manual,HTTP 200 OK
 IDN,verify_with_source_idn_nib,OSS RBA Business,https://oss.go.id/,ACTIVE,200,3547,2026-12-07 08:52 IST,https://oss.go.id/id,manual,HTTP 200 OK
 IDN,verify_with_source_idn_skk,AHU Online Legal,https://ahu.go.id/,ACTIVE,200,2879,2026-12-07 08:52 IST,https://ahu.go.id/,manual,HTTP 200 OK
-IDN,verify_with_source_idn_ktp,Dukcapil Identity,https://dukcapil.kemendagri.go.id/,INACTIVE,0,240160,2026-12-07 08:52 IST,https://dukcapil.kemendagri.go.id/,fallback_2m,Did not open in 45s or 120s (2m) fallback — retrying at +5m/+10m
+IDN,verify_with_source_idn_ktp,Dukcapil Identity,https://dukcapil.kemendagri.go.id/,INACTIVE,0,240446,2026-12-07 09:03 IST,https://dukcapil.kemendagri.go.id/,retry_5m,Connection timeout after 120s [Failed +5m retry — next check at +10m]
 IDN,verify_with_source_idn_npwp,DJP Online Tax,https://djponline.pajak.go.id/,ACTIVE,200,1900,2026-12-07 08:52 IST,https://djponline.pajak.go.id/account/login,manual,HTTP 200 OK
-IDN,verify_with_source_idn_court_record_check,Mahkamah Agung,https://putusan3.mahkamahagung.go.id/,INACTIVE,403,25,2026-12-07 08:52 IST,https://putusan3.mahkamahagung.go.id/,fallback_2m,HTTP 403 Forbidden [Failed 2m fallback after HTTP 403 Forbidden + 120s wait — retrying at +5m/+10m]
+IDN,verify_with_source_idn_court_record_check,Mahkamah Agung,https://putusan3.mahkamahagung.go.id/,INACTIVE,403,47,2026-12-07 09:03 IST,https://putusan3.mahkamahagung.go.id/,retry_5m,HTTP 403 Forbidden [Failed +5m retry — next check at +10m]
