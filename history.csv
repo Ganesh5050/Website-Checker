@@ -5210,3 +5210,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-09 15:33 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,683,retry_5m
 2026-12-09 15:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242479,retry_5m
 2026-12-09 15:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,4451,retry_5m
+2026-12-09 15:47 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1131,retry_10m
+2026-12-09 15:47 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,251,retry_10m
+2026-12-09 15:47 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,687,retry_10m
+2026-12-09 15:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242349,retry_10m
+2026-12-09 15:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,72,retry_10m
