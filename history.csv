@@ -5034,3 +5034,6 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-09 11:52 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240794,fallback_2m
 2026-12-09 11:52 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,1950,manual
 2026-12-09 11:52 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,38,fallback_2m
+2026-12-09 12:03 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,55,retry_5m
+2026-12-09 12:03 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240283,retry_5m
+2026-12-09 12:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,462,retry_5m
