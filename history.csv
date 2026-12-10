@@ -6319,3 +6319,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-10 14:03 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,623,retry_5m
 2026-12-10 14:03 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242824,retry_5m
 2026-12-10 14:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2480,retry_5m
+2026-12-10 14:17 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1022,retry_10m
+2026-12-10 14:17 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,478,retry_10m
+2026-12-10 14:17 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,640,retry_10m
+2026-12-10 14:17 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242180,retry_10m
+2026-12-10 14:17 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2579,retry_10m
