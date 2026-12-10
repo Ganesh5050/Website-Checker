@@ -5929,3 +5929,6 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-10 06:03 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,257,retry_5m
 2026-12-10 06:03 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240465,retry_5m
 2026-12-10 06:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1621,retry_5m
+2026-12-10 06:17 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,274,retry_10m
+2026-12-10 06:17 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240504,retry_10m
+2026-12-10 06:17 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,42,retry_10m
