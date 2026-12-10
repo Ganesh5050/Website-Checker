@@ -6603,3 +6603,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-10 19:52 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240535,fallback_2m
 2026-12-10 19:52 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2239,manual
 2026-12-10 19:52 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,29,fallback_2m
+2026-12-10 20:03 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1002,retry_5m
+2026-12-10 20:03 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,489,retry_5m
+2026-12-10 20:03 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,726,retry_5m
+2026-12-10 20:03 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240567,retry_5m
+2026-12-10 20:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,282,retry_5m
