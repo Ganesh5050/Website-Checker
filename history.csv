@@ -7655,3 +7655,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-11 17:52 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240505,fallback_2m
 2026-12-11 17:52 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2502,manual
 2026-12-11 17:52 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,57,fallback_2m
+2026-12-11 18:03 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1149,retry_5m
+2026-12-11 18:03 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,501,retry_5m
+2026-12-11 18:03 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,668,retry_5m
+2026-12-11 18:03 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242452,retry_5m
+2026-12-11 18:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2510,retry_5m
