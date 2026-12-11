@@ -1,8 +1,4 @@
 checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
-2026-12-05 01:48 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1068,retry_5m
-2026-12-05 01:48 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,603,retry_5m
-2026-12-05 01:48 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242537,retry_5m
-2026-12-05 01:48 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,4405,retry_5m
 2026-12-05 02:07 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1126,manual
 2026-12-05 02:07 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1204,manual
 2026-12-05 02:07 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,794,manual
@@ -7986,3 +7982,18 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-12 01:47 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,232,retry_10m
 2026-12-12 01:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240978,retry_10m
 2026-12-12 01:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,54,retry_10m
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1220,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1697,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1012,fallback_2m
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_prc,ACTIVE,200,2094,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,55,fallback_2m
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_sss,ACTIVE,200,3189,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_umid_sss,ACTIVE,200,3163,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,563,fallback_2m
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_philsys,ACTIVE,200,1106,manual
+2026-12-12 01:52 IST,PHL,verify_with_source_phl_nbi,ACTIVE,200,935,manual
+2026-12-12 01:52 IST,IDN,verify_with_source_idn_nib,ACTIVE,200,5753,manual
+2026-12-12 01:52 IST,IDN,verify_with_source_idn_skk,ACTIVE,200,3287,manual
+2026-12-12 01:52 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240201,fallback_2m
+2026-12-12 01:52 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,5578,manual
+2026-12-12 01:52 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,49,fallback_2m
