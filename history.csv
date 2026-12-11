@@ -1,19 +1,4 @@
 checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1128,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1606,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1079,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_prc,ACTIVE,200,2012,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_sec,MAINTENANCE,403,558,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_sss,ACTIVE,200,2937,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_umid_sss,ACTIVE,200,2921,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,1250,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_philsys,ACTIVE,200,1204,manual
-2026-12-05 01:42 IST,PHL,verify_with_source_phl_nbi,ACTIVE,200,1160,manual
-2026-12-05 01:42 IST,IDN,verify_with_source_idn_nib,ACTIVE,200,4944,manual
-2026-12-05 01:42 IST,IDN,verify_with_source_idn_skk,ACTIVE,200,1290,manual
-2026-12-05 01:42 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,92093,manual
-2026-12-05 01:42 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2008,manual
-2026-12-05 01:42 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,3030,manual
 2026-12-05 01:48 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1068,retry_5m
 2026-12-05 01:48 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,603,retry_5m
 2026-12-05 01:48 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,242537,retry_5m
@@ -7998,3 +7983,6 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-12 01:33 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,397,retry_5m
 2026-12-12 01:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,241472,retry_5m
 2026-12-12 01:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1051,retry_5m
+2026-12-12 01:47 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,232,retry_10m
+2026-12-12 01:47 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240978,retry_10m
+2026-12-12 01:47 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,54,retry_10m
