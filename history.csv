@@ -8066,3 +8066,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-12 11:22 IST,IDN,verify_with_source_idn_ktp,ACTIVE,200,47396,manual
 2026-12-12 11:22 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,4572,manual
 2026-12-12 11:22 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,43,fallback_2m
+2026-12-12 11:29 IST,PHL,verify_with_source_phl_business_name_search,INACTIVE,403,1070,retry_5m
+2026-12-12 11:29 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,495,retry_5m
+2026-12-12 11:29 IST,PHL,verify_with_source_phl_tin,INACTIVE,403,640,retry_5m
+2026-12-12 11:29 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,2091,retry_5m
