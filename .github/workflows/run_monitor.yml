@@ -30,6 +30,8 @@ jobs:
     env:
       ALLOW_TLS_FALLBACK: ${{ inputs.allow_tls_fallback == true && 'true' || 'false' }}
       WAVE0_STAGE: ${{ github.event_name == 'schedule' && 'initial' || 'manual' }}
+      ASIA_PROBE_URL: ${{ secrets.ASIA_PROBE_URL }}
+      ASIA_PROBE_KEY: ${{ secrets.ASIA_PROBE_KEY }}
 
     steps:
       - name: Checkout repository

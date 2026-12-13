@@ -20,6 +20,8 @@ import csv
 import gzip
 import html
 import http.cookiejar
+import json
+import os
 import re
 import socket
 import ssl
@@ -85,6 +87,7 @@ class PortalTarget:
     source_id: str
     portal_name: str
     url: str
+    probe_region: str = "local"
 
 
 PORTALS: tuple[PortalTarget, ...] = (
@@ -105,6 +108,7 @@ PORTALS: tuple[PortalTarget, ...] = (
         source_id="verify_with_source_phl_business_name_search",
         portal_name="DTI BNRS",
         url="https://bnrs.dti.gov.ph/search",
+        probe_region="asia",
     ),
     PortalTarget(
         country="PHL",
@@ -135,6 +139,7 @@ PORTALS: tuple[PortalTarget, ...] = (
         source_id="verify_with_source_phl_tin",
         portal_name="BIR TIN (ORUS)",
         url="https://orus.bir.gov.ph/",
+        probe_region="asia",
     ),
     PortalTarget(
         country="PHL",
@@ -165,6 +170,7 @@ PORTALS: tuple[PortalTarget, ...] = (
         source_id="verify_with_source_idn_ktp",
         portal_name="Dukcapil Identity",
         url="https://dukcapil.kemendagri.go.id/",
+        probe_region="asia",
     ),
     PortalTarget(
         country="IDN",
@@ -177,6 +183,7 @@ PORTALS: tuple[PortalTarget, ...] = (
         source_id="verify_with_source_idn_court_record_check",
         portal_name="Mahkamah Agung",
         url="https://putusan3.mahkamahagung.go.id/",
+        probe_region="asia",
     ),
 )
 
@@ -369,6 +376,34 @@ def format_network_error(exc: Exception, timeout_seconds: int) -> str:
     return f"Connection error: {exc}"
 
 
+def _try_asia_edge_probe(target: PortalTarget, timeout: int) -> tuple[str, int, int, str, str, bool] | None:
+    """Delegate probe to ASIA_PROBE_URL (Supabase Edge Function) when configured."""
+    asia_url = os.environ.get("ASIA_PROBE_URL", "").strip()
+    if not asia_url or target.probe_region != "asia":
+        return None
+
+    headers = {"Content-Type": "application/json"}
+    asia_key = os.environ.get("ASIA_PROBE_KEY", "").strip()
+    if asia_key:
+        headers["Authorization"] = f"Bearer {asia_key}"
+
+    payload = json.dumps({"url": target.url, "timeout_ms": timeout * 1000}).encode("utf-8")
+    req = urllib.request.Request(asia_url, data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout + 10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return (
+            data.get("status", "INACTIVE"),
+            int(data.get("http_code", 0)),
+            int(data.get("latency_ms", 0)),
+            str(data.get("final_url") or target.url),
+            str(data.get("detail") or "Asia Edge probe"),
+            bool(data.get("timed_out", False)),
+        )
+    except Exception:
+        return None
+
+
 def _single_attempt(
     target: PortalTarget,
     timeout: int,
@@ -378,6 +413,10 @@ def _single_attempt(
     Execute one HTTP probe attempt.
     Returns (status, http_code, latency_ms, final_url, detail, timed_out).
     """
+    asia_res = _try_asia_edge_probe(target, timeout=timeout)
+    if asia_res is not None:
+        return asia_res
+
     started = time.perf_counter()
     tls_note = ""
 
