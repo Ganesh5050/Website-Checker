@@ -87,7 +87,7 @@ class PortalTarget:
     source_id: str
     portal_name: str
     url: str
-    probe_region: str = "local"
+    probe_region: str = "asia"
 
 
 PORTALS: tuple[PortalTarget, ...] = (
