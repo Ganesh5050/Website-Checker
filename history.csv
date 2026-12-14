@@ -8093,3 +8093,6 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-14 14:04 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,408,retry_5m
 2026-12-14 14:04 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120001,retry_5m
 2026-12-14 14:04 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,103,retry_5m
+2026-12-14 14:16 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,389,retry_10m
+2026-12-14 14:16 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120002,retry_10m
+2026-12-14 14:16 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,86,retry_10m
