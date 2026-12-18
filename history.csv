@@ -7540,3 +7540,6 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-19 04:04 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,205,retry_5m
 2026-12-19 04:04 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120003,retry_5m
 2026-12-19 04:04 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1679,retry_5m
+2026-12-19 04:16 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,417,retry_10m
+2026-12-19 04:16 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120003,retry_10m
+2026-12-19 04:16 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,109,retry_10m
