@@ -1,7 +1,4 @@
 checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
-2026-12-15 22:46 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,563,retry_10m
-2026-12-15 22:46 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120002,retry_10m
-2026-12-15 22:46 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,70,retry_10m
 2026-12-15 22:52 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1200,manual
 2026-12-15 22:52 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1711,manual
 2026-12-15 22:52 IST,PHL,verify_with_source_phl_business_name_search,ACTIVE,200,1161,manual
@@ -7349,21 +7346,9 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-22 22:22 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240403,fallback_2m
 2026-12-22 22:22 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2969,manual
 2026-12-22 22:22 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,80,fallback_2m
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1341,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1703,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_business_name_search,ACTIVE,200,1172,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_prc,ACTIVE,200,2163,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,77,fallback_2m
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_sss,ACTIVE,200,1759,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_umid_sss,ACTIVE,200,2013,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_tin,ACTIVE,200,1097,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_philsys,ACTIVE,200,1032,initial
-2026-12-22 22:33 IST,PHL,verify_with_source_phl_nbi,ACTIVE,200,1281,initial
-2026-12-22 22:33 IST,IDN,verify_with_source_idn_nib,ACTIVE,200,3600,initial
-2026-12-22 22:33 IST,IDN,verify_with_source_idn_skk,ACTIVE,200,5835,initial
-2026-12-22 22:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,240582,fallback_2m
-2026-12-22 22:33 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2715,initial
-2026-12-22 22:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,75,fallback_2m
-2026-12-22 22:44 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,265,retry_5m
-2026-12-22 22:44 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120004,retry_5m
-2026-12-22 22:44 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,72,retry_5m
+2026-12-22 22:34 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,277,retry_5m
+2026-12-22 22:34 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120001,retry_5m
+2026-12-22 22:34 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1673,retry_5m
+2026-12-22 22:46 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,275,retry_10m
+2026-12-22 22:46 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120002,retry_10m
+2026-12-22 22:46 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,96,retry_10m
