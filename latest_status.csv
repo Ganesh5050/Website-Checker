@@ -1,16 +1,16 @@
 country,source_id,portal_name,url,status,http_code,latency_ms,checked_at_ist,final_url,retry_stage,detail
-PHL,verify_with_source_phl_ibig,Pag-IBIG Fund,https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC,ACTIVE,200,1604,2026-12-23 14:59 IST,https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC,initial,HTTP 200 OK
-PHL,verify_with_source_phl_driving_license,LTO Portal,https://portal.lto.gov.ph/ords/f?p=1200:HOME::,ACTIVE,200,1635,2026-12-23 14:59 IST,https://portal.lto.gov.ph/ords/f?p=1200:HOME::,initial,HTTP 200 OK
-PHL,verify_with_source_phl_business_name_search,DTI BNRS,https://bnrs.dti.gov.ph/search,ACTIVE,200,1331,2026-12-23 14:59 IST,https://bnrs.dti.gov.ph/search,initial,HTTP 200 OK [Asia Edge]
-PHL,verify_with_source_phl_prc,PRC Licensure,https://verification.prc.gov.ph/,ACTIVE,200,2335,2026-12-23 14:59 IST,https://verification.prc.gov.ph/,initial,HTTP 200 OK
-PHL,verify_with_source_phl_sec,SEC Philippines,https://checkwithsec.sec.gov.ph/,INACTIVE,403,41,2026-12-23 14:59 IST,https://checkwithsec.sec.gov.ph/,fallback_2m,HTTP 403 Forbidden [Failed 2m fallback after HTTP 403 Forbidden + 120s wait — retrying at +5m/+10m]
-PHL,verify_with_source_phl_sss,SSS Employer,https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp,ACTIVE,200,2052,2026-12-23 14:59 IST,https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp,initial,HTTP 200 OK
-PHL,verify_with_source_phl_umid_sss,SSS Member / UMID,https://member.sss.gov.ph/members/,ACTIVE,200,2204,2026-12-23 14:59 IST,https://member.sss.gov.ph/members/,initial,HTTP 200 OK
-PHL,verify_with_source_phl_tin,BIR TIN (ORUS),https://orus.bir.gov.ph/,ACTIVE,200,1370,2026-12-23 14:59 IST,https://orus.bir.gov.ph/,initial,HTTP 200 OK [Asia Edge]
-PHL,verify_with_source_phl_philsys,PhilSys PSA eVerify,https://verify.philsys.gov.ph/,ACTIVE,200,1441,2026-12-23 14:59 IST,https://verify.philsys.gov.ph/,initial,HTTP 200 OK
-PHL,verify_with_source_phl_nbi,NBI Clearance,https://clearance.nbi.gov.ph/,INACTIVE,400,166,2026-12-23 14:59 IST,https://www.facebook.com/NationalBureauofInvestigationOfficial/posts/pfbid0Aqrqo1k3UmaEuWGPVxkc8FuqPCjL2zyAkXfEAvRzWB43J9G4noJc7gaiyUNmdZhGl,fallback_2m,HTTP 400 Bad Request [Failed 2m fallback after HTTP 400 Bad Request + 120s wait — retrying at +5m/+10m]
-IDN,verify_with_source_idn_nib,OSS RBA Business,https://oss.go.id/,ACTIVE,200,3463,2026-12-23 14:59 IST,https://oss.go.id/id,initial,HTTP 200 OK
-IDN,verify_with_source_idn_skk,AHU Online Legal,https://ahu.go.id/,ACTIVE,200,1554,2026-12-23 14:59 IST,https://ahu.go.id/,initial,HTTP 200 OK
-IDN,verify_with_source_idn_ktp,Dukcapil Identity,https://dukcapil.kemendagri.go.id/,INACTIVE,0,240533,2026-12-23 14:59 IST,https://dukcapil.kemendagri.go.id/,fallback_2m,Did not open in 45s or 120s (2m) fallback — retrying at +5m/+10m
-IDN,verify_with_source_idn_npwp,DJP Online Tax,https://djponline.pajak.go.id/,ACTIVE,200,2615,2026-12-23 14:59 IST,https://djponline.pajak.go.id/account/login,initial,HTTP 200 OK
-IDN,verify_with_source_idn_court_record_check,Mahkamah Agung,https://putusan3.mahkamahagung.go.id/,INACTIVE,403,76,2026-12-23 14:59 IST,https://putusan3.mahkamahagung.go.id/,fallback_2m,HTTP 403 Forbidden [Asia Edge] [Failed 2m fallback after HTTP 403 Forbidden [Asia Edge] + 120s wait — retrying at +5m/+10m]
+PHL,verify_with_source_phl_ibig,Pag-IBIG Fund,https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC,ACTIVE,200,1415,2026-12-23 14:52 IST,https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC,manual,HTTP 200 OK
+PHL,verify_with_source_phl_driving_license,LTO Portal,https://portal.lto.gov.ph/ords/f?p=1200:HOME::,ACTIVE,200,1621,2026-12-23 14:52 IST,https://portal.lto.gov.ph/ords/f?p=1200:HOME::,manual,HTTP 200 OK
+PHL,verify_with_source_phl_business_name_search,DTI BNRS,https://bnrs.dti.gov.ph/search,ACTIVE,200,1187,2026-12-23 14:52 IST,https://bnrs.dti.gov.ph/search,manual,HTTP 200 OK [Asia Edge]
+PHL,verify_with_source_phl_prc,PRC Licensure,https://verification.prc.gov.ph/,ACTIVE,200,1999,2026-12-23 14:52 IST,https://verification.prc.gov.ph/,manual,HTTP 200 OK
+PHL,verify_with_source_phl_sec,SEC Philippines,https://checkwithsec.sec.gov.ph/,INACTIVE,403,524,2026-12-23 15:04 IST,https://checkwithsec.sec.gov.ph/,retry_5m,HTTP 403 Forbidden [Failed +5m retry — next check at +10m]
+PHL,verify_with_source_phl_sss,SSS Employer,https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp,ACTIVE,200,1317,2026-12-23 14:52 IST,https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp,manual,HTTP 200 OK
+PHL,verify_with_source_phl_umid_sss,SSS Member / UMID,https://member.sss.gov.ph/members/,ACTIVE,200,4058,2026-12-23 14:52 IST,https://member.sss.gov.ph/members/,manual,HTTP 200 OK
+PHL,verify_with_source_phl_tin,BIR TIN (ORUS),https://orus.bir.gov.ph/,ACTIVE,200,1097,2026-12-23 14:52 IST,https://orus.bir.gov.ph/,manual,HTTP 200 OK [Asia Edge]
+PHL,verify_with_source_phl_philsys,PhilSys PSA eVerify,https://verify.philsys.gov.ph/,ACTIVE,200,1148,2026-12-23 14:52 IST,https://verify.philsys.gov.ph/,manual,HTTP 200 OK
+PHL,verify_with_source_phl_nbi,NBI Clearance,https://clearance.nbi.gov.ph/,ACTIVE,200,1374,2026-12-23 14:52 IST,https://clearance.nbi.gov.ph/,manual,HTTP 200 OK
+IDN,verify_with_source_idn_nib,OSS RBA Business,https://oss.go.id/,ACTIVE,200,2935,2026-12-23 14:52 IST,https://oss.go.id/id,manual,HTTP 200 OK
+IDN,verify_with_source_idn_skk,AHU Online Legal,https://ahu.go.id/,ACTIVE,200,3867,2026-12-23 14:52 IST,https://ahu.go.id/,manual,HTTP 200 OK
+IDN,verify_with_source_idn_ktp,Dukcapil Identity,https://dukcapil.kemendagri.go.id/,INACTIVE,0,120002,2026-12-23 15:04 IST,https://dukcapil.kemendagri.go.id/,retry_5m,Connection timeout after 120s [Asia Edge] [Failed +5m retry — next check at +10m]
+IDN,verify_with_source_idn_npwp,DJP Online Tax,https://djponline.pajak.go.id/,ACTIVE,200,2372,2026-12-23 14:52 IST,https://djponline.pajak.go.id/account/login,manual,HTTP 200 OK
+IDN,verify_with_source_idn_court_record_check,Mahkamah Agung,https://putusan3.mahkamahagung.go.id/,INACTIVE,403,481,2026-12-23 15:04 IST,https://putusan3.mahkamahagung.go.id/,retry_5m,HTTP 403 Forbidden [Asia Edge] [Failed +5m retry — next check at +10m]
