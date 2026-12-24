@@ -1,7 +1,4 @@
 checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
-2026-12-17 08:46 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,270,retry_10m
-2026-12-17 08:46 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120003,retry_10m
-2026-12-17 08:46 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,76,retry_10m
 2026-12-17 08:52 IST,PHL,verify_with_source_phl_ibig,ACTIVE,200,1906,manual
 2026-12-17 08:52 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1371,manual
 2026-12-17 08:52 IST,PHL,verify_with_source_phl_business_name_search,ACTIVE,200,1086,manual
@@ -7382,3 +7379,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-24 08:34 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,687,retry_5m
 2026-12-24 08:34 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120002,retry_5m
 2026-12-24 08:34 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,80,retry_5m
+2026-12-24 08:46 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,487,retry_10m
+2026-12-24 08:46 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,748,retry_10m
+2026-12-24 08:46 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,120001,retry_10m
+2026-12-24 08:46 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1090,retry_10m
