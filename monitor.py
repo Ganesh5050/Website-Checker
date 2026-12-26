@@ -121,6 +121,7 @@ PORTALS: tuple[PortalTarget, ...] = (
         source_id="verify_with_source_phl_sec",
         portal_name="SEC Philippines",
         url="https://checkwithsec.sec.gov.ph/",
+        probe_region="asia",
     ),
     PortalTarget(
         country="PHL",
