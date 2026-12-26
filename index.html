@@ -1067,7 +1067,13 @@
           <span class="live-dot" id="liveDot"></span>
           Poll: <strong id="pollCountdown">60s</strong>
         </div>
-        <button class="btn btn-solid" id="manualRunToggleBtn" type="button">▶ Run All Sites Now</button>
+        <a
+          class="btn btn-solid"
+          id="manualRunLink"
+          href="https://github.com/Ganesh5050/Website-Checker/actions/workflows/run_monitor.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >▶ Run All Sites Now ↗</a>
         <button class="btn" id="refreshBtn" type="button">↻ Refresh Data</button>
         <button class="btn" id="togglePollBtn" type="button">Pause</button>
         <button class="btn" id="exportBtn" type="button">⬇ CSV</button>
@@ -1091,41 +1097,6 @@
           <span class="schedule-time" id="scheduleWindowText">Every 30m (:00 / :30 IST)</span>
           <span class="schedule-note">A manual run (e.g. 12:29) executes immediately without cancelling the 12:30 scheduled run.</span>
         </div>
-      </div>
-    </section>
-
-    <section class="manual-panel" id="manualPanel" aria-label="Manual Run Trigger">
-      <div class="manual-head">
-        <div>
-          <h2>Manual Sweep — Check All 15 Portals Immediately</h2>
-          <p>
-            Triggers an immediate GitHub Actions run (`workflow_dispatch`) for all 15 portals right now. Your regular 30-minute schedule (`:00` / `:30` IST) continues to run independently on time.
-          </p>
-        </div>
-        <button class="btn" id="closeManualBtn" type="button">✕ Close</button>
-      </div>
-
-      <div class="manual-grid">
-        <input
-          type="password"
-          class="input-field"
-          id="ghTokenInput"
-          placeholder="Optional: GitHub PAT (Actions: Read & write) saved only in this browser"
-          autocomplete="off"
-        />
-        <button class="btn btn-blue" id="dispatchNowBtn" type="button">▶ Trigger Sweep Now</button>
-        <a
-          class="btn"
-          id="actionsFallbackLink"
-          href="https://github.com/Ganesh5050/Website-Checker/actions/workflows/run_monitor.yml"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open GitHub Actions ↗
-        </a>
-      </div>
-      <div class="manual-status" id="manualStatusText">
-        Save a GitHub Fine-Grained PAT (Actions: Read &amp; write) once for 1-click triggering here, or use "Open GitHub Actions ↗".
       </div>
     </section>
 
@@ -1237,7 +1208,6 @@
     (() => {
       const POLL_INTERVAL_SEC = 60;
       const WORKFLOW_FILE = "run_monitor.yml";
-      const TOKEN_STORAGE_KEY = "sea_monitor_gh_pat";
       const THEME_STORAGE_KEY = "sea_monitor_theme";
 
       const STATUS_META = {
@@ -1293,13 +1263,7 @@
         lastCheckedIst: document.getElementById("lastCheckedIst"),
         pollCountdown: document.getElementById("pollCountdown"),
         liveDot: document.getElementById("liveDot"),
-        manualRunToggleBtn: document.getElementById("manualRunToggleBtn"),
-        manualPanel: document.getElementById("manualPanel"),
-        closeManualBtn: document.getElementById("closeManualBtn"),
-        ghTokenInput: document.getElementById("ghTokenInput"),
-        dispatchNowBtn: document.getElementById("dispatchNowBtn"),
-        actionsFallbackLink: document.getElementById("actionsFallbackLink"),
-        manualStatusText: document.getElementById("manualStatusText"),
+        manualRunLink: document.getElementById("manualRunLink"),
         refreshBtn: document.getElementById("refreshBtn"),
         togglePollBtn: document.getElementById("togglePollBtn"),
         exportBtn: document.getElementById("exportBtn"),
@@ -1325,7 +1289,7 @@
         incidentList: document.getElementById("incidentList"),
       };
 
-      el.actionsFallbackLink.href = `https://github.com/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}`;
+      el.manualRunLink.href = `https://github.com/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}`;
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -1858,28 +1822,6 @@
           return parseCsv(await resp.text());
         }
 
-        const token = localStorage.getItem(TOKEN_STORAGE_KEY)?.trim();
-        if (token) {
-          try {
-            const apiResp = await fetch(
-              `https://api.github.com/repos/${REPO_SLUG}/contents/${filename}?ref=main&_t=${Date.now()}`,
-              {
-                headers: {
-                  Accept: "application/vnd.github.raw+json",
-                  Authorization: `Bearer ${token}`,
-                },
-                cache: "no-store",
-              }
-            );
-            if (apiResp.ok) {
-              setDataSourceBadge("GitHub API (main, uncached)");
-              return parseCsv(await apiResp.text());
-            }
-          } catch {
-            // Fall through to public raw.githubusercontent.com
-          }
-        }
-
         try {
           const rawUrl = `https://raw.githubusercontent.com/${REPO_SLUG}/main/${filename}${bust}`;
           const rawResp = await fetch(rawUrl, { cache: "no-store" });
@@ -1930,71 +1872,6 @@
         }
       }
 
-      async function triggerManualSweep() {
-        const token = el.ghTokenInput.value.trim();
-        if (!token) {
-          el.manualStatusText.textContent =
-            "No PAT entered — opening GitHub Actions workflow page or enter a Fine-Grained PAT (Actions: Read & write) above.";
-          window.open(el.actionsFallbackLink.href, "_blank", "noopener,noreferrer");
-          return;
-        }
-
-        localStorage.setItem(TOKEN_STORAGE_KEY, token);
-        el.dispatchNowBtn.disabled = true;
-        el.manualStatusText.textContent = `Dispatching manual sweep on ${REPO_SLUG}...`;
-
-        try {
-          const resp = await fetch(
-            `https://api.github.com/repos/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
-            {
-              method: "POST",
-              headers: {
-                Accept: "application/vnd.github+json",
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ ref: "main" }),
-            }
-          );
-
-          if (!resp.ok) {
-            const errText = await resp.text();
-            throw new Error(`GitHub API HTTP ${resp.status}: ${errText.slice(0, 180)}`);
-          }
-
-          el.manualStatusText.textContent =
-            "Manual sweep triggered! Scheduled 30m runs remain untouched. Polling GitHub Actions status...";
-
-          // Poll latest workflow_dispatch run status up to ~2 minutes
-          for (let i = 0; i < 18; i++) {
-            await new Promise((r) => setTimeout(r, 7000));
-            const runsResp = await fetch(
-              `https://api.github.com/repos/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=1&_t=${Date.now()}`,
-              {
-                headers: {
-                  Accept: "application/vnd.github+json",
-                  Authorization: `Bearer ${token}`,
-                },
-              }
-            );
-            if (!runsResp.ok) continue;
-            const data = await runsResp.json();
-            const run = data.workflow_runs?.[0];
-            if (run) {
-              el.manualStatusText.textContent = `Manual run #${run.run_number}: ${run.status}${run.conclusion ? ` (${run.conclusion})` : ""} — next regular scheduled run still active.`;
-              if (run.status === "completed") {
-                await loadData();
-                break;
-              }
-            }
-          }
-        } catch (err) {
-          el.manualStatusText.textContent = `Trigger failed: ${err.message}`;
-        } finally {
-          el.dispatchNowBtn.disabled = false;
-        }
-      }
-
       function exportVisibleCsv() {
         const rows = getFilteredRows();
         if (!rows.length) return;
@@ -2026,23 +1903,6 @@
         link.download = "sea_portal_status_export.csv";
         link.click();
         URL.revokeObjectURL(url);
-      }
-
-      el.manualRunToggleBtn.addEventListener("click", () => {
-        el.manualPanel.classList.toggle("open");
-      });
-
-      el.closeManualBtn.addEventListener("click", () => {
-        el.manualPanel.classList.remove("open");
-      });
-
-      el.dispatchNowBtn.addEventListener("click", triggerManualSweep);
-
-      const savedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
-      if (savedToken) {
-        el.ghTokenInput.value = savedToken;
-        el.manualStatusText.textContent =
-          "GitHub PAT loaded from browser storage — click 'Trigger Sweep Now' for an immediate 15-site check.";
       }
 
       el.countryFilters.addEventListener("click", (e) => {
