@@ -7643,3 +7643,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-26 23:31 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270356,fallback_2m
 2026-12-26 23:31 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2038,manual
 2026-12-26 23:31 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,90,fallback_2m
+2026-12-26 23:43 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,261,retry_5m
+2026-12-26 23:43 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,689,retry_5m
+2026-12-26 23:43 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269245,retry_5m
+2026-12-26 23:43 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,105,retry_5m
