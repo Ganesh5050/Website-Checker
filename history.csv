@@ -7787,3 +7787,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-27 03:34 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270618,fallback_2m
 2026-12-27 03:34 IST,IDN,verify_with_source_idn_npwp,ACTIVE,200,2025,manual
 2026-12-27 03:34 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,83,fallback_2m
+2026-12-27 03:46 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,397,retry_5m
+2026-12-27 03:46 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,468,retry_5m
+2026-12-27 03:46 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270307,retry_5m
+2026-12-27 03:46 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,103,retry_5m
