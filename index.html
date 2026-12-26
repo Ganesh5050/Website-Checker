@@ -750,6 +750,83 @@
       font: 400 12px/1.2 var(--mono);
     }
 
+    /* Full-Screen Segmented Loading Overlay */
+    .sweep-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #0a0a0c;
+      color: #f5f5f7;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .sweep-overlay.open {
+      display: flex;
+    }
+
+    .sweep-box {
+      width: min(380px, 100%);
+      text-align: center;
+    }
+
+    .sweep-eyebrow {
+      font: 400 12.5px/1.4 var(--mono);
+      color: #98989d;
+      margin-bottom: 6px;
+    }
+
+    .sweep-title {
+      font: 700 clamp(26px, 4vw, 34px)/1.1 var(--display);
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+
+    .sweep-status {
+      font: 400 12px/1.4 var(--mono);
+      color: #a1a1aa;
+      margin-bottom: 14px;
+      min-height: 18px;
+    }
+
+    .sweep-pct-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .sweep-pct {
+      font: 700 26px/1 var(--mono);
+      color: #ffffff;
+    }
+
+    .sweep-delta {
+      font: 400 11.5px/1 var(--mono);
+      color: #71717a;
+    }
+
+    .sweep-ticks {
+      display: grid;
+      grid-template-columns: repeat(36, minmax(0, 1fr));
+      gap: 4px;
+      height: 28px;
+    }
+
+    .sweep-tick {
+      background: #27272a;
+      border-radius: 1px;
+      transition: background 0.15s ease;
+    }
+
+    .sweep-tick.filled {
+      background: #ffffff;
+    }
+
     /* Table */
     .table-card {
       background: var(--raised);
@@ -1067,13 +1144,7 @@
           <span class="live-dot" id="liveDot"></span>
           Poll: <strong id="pollCountdown">60s</strong>
         </div>
-        <a
-          class="btn btn-solid"
-          id="manualRunLink"
-          href="https://github.com/Ganesh5050/Website-Checker/actions/workflows/run_monitor.yml"
-          target="_blank"
-          rel="noopener noreferrer"
-        >▶ Run All Sites Now ↗</a>
+        <button class="btn btn-solid" id="runAllBtn" type="button">▶ Run All Sites Now</button>
         <button class="btn" id="refreshBtn" type="button">↻ Refresh Data</button>
         <button class="btn" id="togglePollBtn" type="button">Pause</button>
         <button class="btn" id="exportBtn" type="button">⬇ CSV</button>
@@ -1198,6 +1269,19 @@
       </div>
     </section>
 
+    <div class="sweep-overlay" id="sweepOverlay" role="status" aria-live="polite">
+      <div class="sweep-box">
+        <div class="sweep-eyebrow">Live Availability Sweep</div>
+        <div class="sweep-title">SEA Portal Monitor</div>
+        <div class="sweep-status" id="sweepStatusText">Initializing live probes…</div>
+        <div class="sweep-pct-row">
+          <span class="sweep-pct" id="sweepPctText">0%</span>
+          <span class="sweep-delta" id="sweepCountText">0/15 portals checked</span>
+        </div>
+        <div class="sweep-ticks" id="sweepTicks"></div>
+      </div>
+    </div>
+
     <footer class="footer">
       <span>Pure Python 3.10+ · GitHub Actions + Vercel / GitHub Pages</span>
       <span id="dataSourceBadge">Strictly IST (UTC+5:30) · Auto-polls CSV every 60s</span>
@@ -1263,7 +1347,12 @@
         lastCheckedIst: document.getElementById("lastCheckedIst"),
         pollCountdown: document.getElementById("pollCountdown"),
         liveDot: document.getElementById("liveDot"),
-        manualRunLink: document.getElementById("manualRunLink"),
+        runAllBtn: document.getElementById("runAllBtn"),
+        sweepOverlay: document.getElementById("sweepOverlay"),
+        sweepStatusText: document.getElementById("sweepStatusText"),
+        sweepPctText: document.getElementById("sweepPctText"),
+        sweepCountText: document.getElementById("sweepCountText"),
+        sweepTicks: document.getElementById("sweepTicks"),
         refreshBtn: document.getElementById("refreshBtn"),
         togglePollBtn: document.getElementById("togglePollBtn"),
         exportBtn: document.getElementById("exportBtn"),
@@ -1289,7 +1378,8 @@
         incidentList: document.getElementById("incidentList"),
       };
 
-      el.manualRunLink.href = `https://github.com/${REPO_SLUG}/actions/workflows/${WORKFLOW_FILE}`;
+      const TOTAL_TICKS = 36;
+      el.sweepTicks.innerHTML = Array.from({ length: TOTAL_TICKS }, () => '<span class="sweep-tick"></span>').join("");
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -1904,6 +1994,61 @@
         link.click();
         URL.revokeObjectURL(url);
       }
+
+      function updateSweepProgress(done, total, label) {
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        el.sweepPctText.textContent = `${pct}%`;
+        el.sweepCountText.textContent = `${done}/${total} portals checked`;
+        el.sweepStatusText.textContent = label;
+        const filledCount = Math.round((pct / 100) * TOTAL_TICKS);
+        const ticks = el.sweepTicks.children;
+        for (let i = 0; i < ticks.length; i++) {
+          ticks[i].classList.toggle("filled", i < filledCount);
+        }
+      }
+
+      async function runAllSitesLive() {
+        const targets = state.rows.length ? state.rows : [];
+        if (!targets.length) return;
+
+        el.runAllBtn.disabled = true;
+        el.sweepOverlay.classList.add("open");
+        updateSweepProgress(0, targets.length, "Connecting to live probe endpoint…");
+
+        let completed = 0;
+        const updatedMap = new Map(state.rows.map((r) => [r.source_id, r]));
+
+        await Promise.all(
+          targets.map(async (portal) => {
+            try {
+              const resp = await fetch(`/api/probe?source_id=${encodeURIComponent(portal.source_id)}&_t=${Date.now()}`, {
+                cache: "no-store",
+              });
+              if (resp.ok) {
+                const fresh = await resp.json();
+                fresh.status = normalizeStatus(fresh.status);
+                updatedMap.set(portal.source_id, fresh);
+              }
+            } catch {
+              // Keep existing row if individual probe fails
+            } finally {
+              completed += 1;
+              updateSweepProgress(completed, targets.length, `Checked ${portal.portal_name} (${completed}/${targets.length})`);
+            }
+          })
+        );
+
+        state.rows = targets.map((t) => updatedMap.get(t.source_id) || t);
+        updateKpis();
+        renderTable();
+        setDataSourceBadge("Live Vercel Probe");
+
+        await new Promise((r) => setTimeout(r, 450));
+        el.sweepOverlay.classList.remove("open");
+        el.runAllBtn.disabled = false;
+      }
+
+      el.runAllBtn.addEventListener("click", runAllSitesLive);
 
       el.countryFilters.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-country]");
