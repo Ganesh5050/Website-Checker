@@ -2103,8 +2103,27 @@
         if (e.target === el.detailModal) el.detailModal.classList.remove("open");
       });
 
-      el.refreshBtn.addEventListener("click", () => {
+      const POLL_STORAGE_KEY = "sea_monitor_next_poll_at";
+
+      function getNextPollAt() {
+        const stored = Number(localStorage.getItem(POLL_STORAGE_KEY) || 0);
+        if (stored > Date.now() && stored <= Date.now() + POLL_INTERVAL_SEC * 1000) {
+          return stored;
+        }
+        const next = Date.now() + POLL_INTERVAL_SEC * 1000;
+        localStorage.setItem(POLL_STORAGE_KEY, String(next));
+        return next;
+      }
+
+      function resetPollTimer() {
+        const next = Date.now() + POLL_INTERVAL_SEC * 1000;
+        localStorage.setItem(POLL_STORAGE_KEY, String(next));
         state.countdown = POLL_INTERVAL_SEC;
+        el.pollCountdown.textContent = `${state.countdown}s`;
+      }
+
+      el.refreshBtn.addEventListener("click", () => {
+        resetPollTimer();
         loadData();
       });
 
@@ -2127,15 +2146,21 @@
       });
 
       updateNextScheduledIst();
+      state.countdown = Math.max(1, Math.ceil((getNextPollAt() - Date.now()) / 1000));
+      el.pollCountdown.textContent = `${state.countdown}s`;
+
       setInterval(() => {
         updateNextScheduledIst();
         if (state.pollingPaused) return;
-        state.countdown -= 1;
-        if (state.countdown <= 0) {
-          state.countdown = POLL_INTERVAL_SEC;
+        const nextPollAt = getNextPollAt();
+        const remaining = Math.ceil((nextPollAt - Date.now()) / 1000);
+        if (remaining <= 0) {
+          resetPollTimer();
           loadData();
+        } else {
+          state.countdown = remaining;
+          el.pollCountdown.textContent = `${state.countdown}s`;
         }
-        el.pollCountdown.textContent = `${state.countdown}s`;
       }, 1000);
 
       loadData();
