@@ -1,5 +1,10 @@
 // Vercel Serverless Function: /api/probe?source_id=<id>
-// Probes a single portal live from Vercel with zero external dependencies.
+// Probes a single portal live from Vercel with incomplete-intermediate-TLS fallback
+// matching monitor.py's exact behavior.
+
+const http = require("http");
+const https = require("https");
+const zlib = require("zlib");
 
 const PORTALS = {
   verify_with_source_phl_ibig: {
@@ -100,9 +105,17 @@ const CHROME_124_HEADERS = {
   Accept:
     "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
   "Accept-Language": "en-US,en;q=0.9",
+  "Accept-Encoding": "gzip, deflate",
   Connection: "keep-alive",
   "Upgrade-Insecure-Requests": "1",
 };
+
+const INCOMPLETE_CHAIN_CODES = new Set([
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "UNABLE_TO_GET_ISSUER_CERT",
+  "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+]);
 
 function formatIstNow() {
   const ist = new Date(Date.now() + 330 * 60 * 1000);
@@ -123,6 +136,84 @@ function extractVisibleText(html) {
     .toLowerCase();
 }
 
+function requestWithRedirects(targetUrl, timeoutMs, rejectUnauthorized, redirectsLeft = 8, cookieMap = new Map()) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(targetUrl);
+    const transport = parsed.protocol === "https:" ? https : http;
+    const headers = { ...CHROME_124_HEADERS };
+    if (cookieMap.size > 0) {
+      headers.Cookie = Array.from(cookieMap.entries())
+        .map(([k, v]) => `${k}=${v}`)
+        .join("; ");
+    }
+
+    const req = transport.request(
+      parsed,
+      {
+        method: "GET",
+        headers,
+        timeout: timeoutMs,
+        rejectUnauthorized,
+        insecureHTTPParser: true,
+      },
+      (resp) => {
+        const setCookies = resp.headers["set-cookie"];
+        if (Array.isArray(setCookies)) {
+          for (const rawCookie of setCookies) {
+            const pair = rawCookie.split(";")[0];
+            const eqIdx = pair.indexOf("=");
+            if (eqIdx > 0) {
+              cookieMap.set(pair.slice(0, eqIdx).trim(), pair.slice(eqIdx + 1).trim());
+            }
+          }
+        }
+
+        if ([301, 302, 303, 307, 308].includes(resp.statusCode) && resp.headers.location && redirectsLeft > 0) {
+          resp.resume();
+          const nextUrl = new URL(resp.headers.location, parsed).href;
+          requestWithRedirects(nextUrl, timeoutMs, rejectUnauthorized, redirectsLeft - 1, cookieMap)
+            .then(resolve)
+            .catch(reject);
+          return;
+        }
+
+        const chunks = [];
+        let total = 0;
+        resp.on("data", (chunk) => {
+          if (total < 512 * 1024) {
+            chunks.push(chunk);
+            total += chunk.length;
+          }
+        });
+        resp.on("end", () => {
+          let buf = Buffer.concat(chunks);
+          const enc = String(resp.headers["content-encoding"] || "").toLowerCase();
+          try {
+            if (enc.includes("gzip")) buf = zlib.gunzipSync(buf);
+            else if (enc.includes("deflate")) buf = zlib.inflateSync(buf);
+          } catch {
+            // Use raw buffer if decompression fails
+          }
+          resolve({
+            statusCode: resp.statusCode || 0,
+            statusMessage: resp.statusMessage || "",
+            finalUrl: parsed.href,
+            bodyText: buf.toString("utf8"),
+          });
+        });
+      }
+    );
+
+    req.on("timeout", () => {
+      const err = new Error("Connection timeout after 25s");
+      err.code = "ETIMEDOUT";
+      req.destroy(err);
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const sourceId = String(req.query?.source_id || "").trim();
@@ -134,29 +225,37 @@ module.exports = async function handler(req, res) {
 
   const checkedAtIst = formatIstNow();
   const started = Date.now();
+  let tlsNote = "";
 
   try {
-    const resp = await fetch(target.url, {
-      method: "GET",
-      headers: CHROME_124_HEADERS,
-      redirect: "follow",
-      signal: AbortSignal.timeout(25000),
-    });
+    let result;
+    try {
+      result = await requestWithRedirects(target.url, 25000, true);
+    } catch (err) {
+      if (INCOMPLETE_CHAIN_CODES.has(err?.code)) {
+        tlsNote = " (TLS intermediate chain incomplete)";
+        result = await requestWithRedirects(target.url, 25000, false);
+      } else {
+        throw err;
+      }
+    }
 
-    const rawText = await resp.text();
     const latencyMs = Date.now() - started;
-    const visible = extractVisibleText(rawText.slice(0, 512 * 1024));
+    const visible = extractVisibleText(result.bodyText);
     const matched = MAINTENANCE_PHRASES.find((p) => visible.includes(p));
 
     let status = "INACTIVE";
-    let detail = `HTTP ${resp.status} ${resp.statusText || ""}`.trim();
+    let detail = `HTTP ${result.statusCode} ${result.statusMessage}`.trim() + tlsNote;
 
     if (matched) {
       status = "MAINTENANCE";
-      detail = `Matched maintenance notice '${matched}' (HTTP ${resp.status}) — no retry`;
-    } else if (resp.status >= 200 && resp.status < 300) {
+      detail = `Matched maintenance notice '${matched}' (HTTP ${result.statusCode})${tlsNote} — no retry`;
+    } else if (result.statusCode >= 200 && result.statusCode < 300) {
       status = "ACTIVE";
-      detail = latencyMs >= 30000 ? `HTTP ${resp.status} OK (High latency)` : `HTTP ${resp.status} OK`;
+      detail =
+        latencyMs >= 30000
+          ? `HTTP ${result.statusCode} OK (High latency)${tlsNote}`
+          : `HTTP ${result.statusCode} OK${tlsNote}`;
     }
 
     return res.status(200).json({
@@ -165,16 +264,16 @@ module.exports = async function handler(req, res) {
       portal_name: target.portal_name,
       url: target.url,
       status,
-      http_code: resp.status,
+      http_code: result.statusCode,
       latency_ms: latencyMs,
       checked_at_ist: checkedAtIst,
-      final_url: resp.url || target.url,
+      final_url: result.finalUrl,
       retry_stage: "manual",
       detail,
     });
   } catch (err) {
     const latencyMs = Date.now() - started;
-    const isTimeout = err?.name === "TimeoutError";
+    const isTimeout = err?.code === "ETIMEDOUT";
     return res.status(200).json({
       country: target.country,
       source_id: sourceId,
@@ -186,7 +285,7 @@ module.exports = async function handler(req, res) {
       checked_at_ist: checkedAtIst,
       final_url: target.url,
       retry_stage: "manual",
-      detail: isTimeout ? "Connection timeout after 25s" : `Network error: ${String(err)}`,
+      detail: isTimeout ? "Connection timeout after 25s" : `Network error: ${err?.message || String(err)}`,
     });
   }
-}
+};
