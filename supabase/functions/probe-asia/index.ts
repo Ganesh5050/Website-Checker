@@ -55,7 +55,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const targetUrl = (body.url || "").trim();
-  const timeoutMs = Math.min(Math.max(Number(body.timeout_ms || 45000), 5000), 120000);
+  const timeoutMs = Math.min(Math.max(Number(body.timeout_ms || 45000), 5000), 150000);
   if (!targetUrl.startsWith("http://") && !targetUrl.startsWith("https://")) {
     return new Response(JSON.stringify({ error: "Invalid url" }), {
       status: 400,

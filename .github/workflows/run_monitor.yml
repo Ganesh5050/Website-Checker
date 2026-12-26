@@ -52,7 +52,7 @@ jobs:
       - name: Wave 0 — Full 15-portal check (45s timeout, 2m fallback) & publish
         id: wave0
         run: |
-          ARGS=(--timeout 45 --fallback-timeout 120 --fallback-wait 120 --retry-stage "$WAVE0_STAGE" --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
+          ARGS=(--timeout 45 --fallback-timeout 150 --fallback-wait 120 --retry-stage "$WAVE0_STAGE" --output latest_status.csv --history history.csv --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
           if [ "$ALLOW_TLS_FALLBACK" = "true" ]; then
             ARGS+=(--allow-tls-fallback)
           fi
