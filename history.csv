@@ -8470,3 +8470,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-28 01:18 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,570,retry_5m
 2026-12-28 01:18 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133811,retry_5m
 2026-12-28 01:18 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1057,retry_5m
+2026-12-28 01:30 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,291,retry_10m
+2026-12-28 01:30 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,729,retry_10m
+2026-12-28 01:30 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135751,retry_10m
+2026-12-28 01:30 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,82,retry_10m
