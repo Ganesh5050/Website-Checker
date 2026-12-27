@@ -8032,3 +8032,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-27 11:40 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268561,fallback_2m
 2026-12-27 11:40 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,132923,fallback_2m
 2026-12-27 11:40 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,61,fallback_2m
+2026-12-27 11:52 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,69,retry_5m
+2026-12-27 11:52 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,357,retry_5m
+2026-12-27 11:52 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270585,retry_5m
+2026-12-27 11:52 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134078,retry_5m
+2026-12-27 11:52 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,80,retry_5m
