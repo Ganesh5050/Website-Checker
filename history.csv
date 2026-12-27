@@ -8097,3 +8097,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-27 13:54 IST,IDN,verify_with_source_idn_ktp,ACTIVE,200,1672,retry_5m
 2026-12-27 13:54 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133779,retry_5m
 2026-12-27 13:54 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,74,retry_5m
+2026-12-27 14:06 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,71,retry_10m
+2026-12-27 14:06 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,669,retry_10m
+2026-12-27 14:06 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135868,retry_10m
+2026-12-27 14:06 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,77,retry_10m
