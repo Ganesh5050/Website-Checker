@@ -8077,3 +8077,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-27 13:11 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268623,fallback_2m
 2026-12-27 13:11 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,137108,fallback_2m
 2026-12-27 13:11 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1571,fallback_2m
+2026-12-27 13:23 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,497,retry_5m
+2026-12-27 13:23 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,358,retry_5m
+2026-12-27 13:23 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270324,retry_5m
+2026-12-27 13:23 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133848,retry_5m
+2026-12-27 13:23 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1069,retry_5m
