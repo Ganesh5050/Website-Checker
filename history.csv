@@ -9268,3 +9268,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-28 20:22 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268209,fallback_2m
 2026-12-28 20:22 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136017,fallback_2m
 2026-12-28 20:22 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,67,fallback_2m
+2026-12-28 20:34 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,528,retry_5m
+2026-12-28 20:34 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,473,retry_5m
+2026-12-28 20:34 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268954,retry_5m
+2026-12-28 20:34 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136540,retry_5m
+2026-12-28 20:34 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,85,retry_5m
