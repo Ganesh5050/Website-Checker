@@ -8748,3 +8748,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-28 07:55 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270195,fallback_2m
 2026-12-28 07:55 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134940,fallback_2m
 2026-12-28 07:55 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,77,fallback_2m
+2026-12-28 08:07 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,82,retry_5m
+2026-12-28 08:07 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,554,retry_5m
+2026-12-28 08:07 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269071,retry_5m
+2026-12-28 08:07 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136665,retry_5m
+2026-12-28 08:07 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,903,retry_5m
