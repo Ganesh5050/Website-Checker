@@ -8949,3 +8949,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-28 12:58 IST,IDN,verify_with_source_idn_ktp,ACTIVE,200,132847,fallback_2m
 2026-12-28 12:58 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136033,fallback_2m
 2026-12-28 12:58 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1428,fallback_2m
+2026-12-28 13:06 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,244,retry_5m
+2026-12-28 13:06 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,502,retry_5m
+2026-12-28 13:06 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136665,retry_5m
+2026-12-28 13:06 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1427,retry_5m
