@@ -9042,3 +9042,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-28 14:54 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,271051,fallback_2m
 2026-12-28 14:54 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135761,fallback_2m
 2026-12-28 14:54 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,81,fallback_2m
+2026-12-28 15:06 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,85,retry_5m
+2026-12-28 15:06 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,464,retry_5m
+2026-12-28 15:06 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269050,retry_5m
+2026-12-28 15:06 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136658,retry_5m
+2026-12-28 15:06 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,88,retry_5m
