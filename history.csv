@@ -9933,3 +9933,9 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-29 12:29 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268046,fallback_2m
 2026-12-29 12:29 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136118,fallback_2m
 2026-12-29 12:29 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,67,fallback_2m
+2026-12-29 12:41 IST,PHL,verify_with_source_phl_driving_license,INACTIVE,0,136568,retry_5m
+2026-12-29 12:41 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,293,retry_5m
+2026-12-29 12:41 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,726,retry_5m
+2026-12-29 12:41 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268981,retry_5m
+2026-12-29 12:41 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136566,retry_5m
+2026-12-29 12:41 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,68,retry_5m
