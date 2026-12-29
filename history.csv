@@ -10510,3 +10510,10 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-30 01:55 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268217,fallback_2m
 2026-12-30 01:55 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,132889,fallback_2m
 2026-12-30 01:55 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1077,fallback_2m
+2026-12-30 02:07 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,318,retry_5m
+2026-12-30 02:07 IST,PHL,verify_with_source_phl_sss,INACTIVE,0,136451,retry_5m
+2026-12-30 02:07 IST,PHL,verify_with_source_phl_umid_sss,INACTIVE,0,136451,retry_5m
+2026-12-30 02:07 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,713,retry_5m
+2026-12-30 02:07 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268790,retry_5m
+2026-12-30 02:07 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136450,retry_5m
+2026-12-30 02:07 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,87,retry_5m
