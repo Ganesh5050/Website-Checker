@@ -10328,3 +10328,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-29 21:57 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,10025,fallback_2m
 2026-12-29 21:57 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,132848,fallback_2m
 2026-12-29 21:57 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,72,fallback_2m
+2026-12-29 22:05 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,232,retry_5m
+2026-12-29 22:05 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,700,retry_5m
+2026-12-29 22:05 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,10020,retry_5m
+2026-12-29 22:05 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136392,retry_5m
+2026-12-29 22:05 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,81,retry_5m
