@@ -10551,3 +10551,10 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-30 02:55 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268416,fallback_2m
 2026-12-30 02:55 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135880,fallback_2m
 2026-12-30 02:55 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,85,fallback_2m
+2026-12-30 03:07 IST,PHL,verify_with_source_phl_driving_license,INACTIVE,0,136559,retry_5m
+2026-12-30 03:07 IST,PHL,verify_with_source_phl_business_name_search,ACTIVE,200,1378,retry_5m
+2026-12-30 03:07 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,521,retry_5m
+2026-12-30 03:07 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,708,retry_5m
+2026-12-30 03:07 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268954,retry_5m
+2026-12-30 03:07 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136554,retry_5m
+2026-12-30 03:07 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,96,retry_5m
