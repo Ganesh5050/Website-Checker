@@ -9643,3 +9643,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-29 05:24 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270939,fallback_2m
 2026-12-29 05:24 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135856,fallback_2m
 2026-12-29 05:24 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,83,fallback_2m
+2026-12-29 05:36 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,270,retry_5m
+2026-12-29 05:36 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,697,retry_5m
+2026-12-29 05:36 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,273136,retry_5m
+2026-12-29 05:36 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136662,retry_5m
+2026-12-29 05:36 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,96,retry_5m
