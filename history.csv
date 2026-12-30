@@ -11298,3 +11298,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-30 21:01 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268273,fallback_2m
 2026-12-30 21:01 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136691,fallback_2m
 2026-12-30 21:01 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,67,fallback_2m
+2026-12-30 21:13 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,316,retry_5m
+2026-12-30 21:13 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,670,retry_5m
+2026-12-30 21:13 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268477,retry_5m
+2026-12-30 21:13 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136107,retry_5m
+2026-12-30 21:13 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,87,retry_5m
