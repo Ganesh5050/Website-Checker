@@ -12334,3 +12334,10 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 02:41 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268235,fallback_2m
 2027-01-01 02:41 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,132944,fallback_2m
 2027-01-01 02:41 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,827,fallback_2m
+2027-01-01 02:53 IST,PHL,verify_with_source_phl_driving_license,INACTIVE,0,133873,retry_5m
+2027-01-01 02:53 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,273,retry_5m
+2027-01-01 02:53 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,470,retry_5m
+2027-01-01 02:53 IST,IDN,verify_with_source_idn_skk,INACTIVE,0,598,retry_5m
+2027-01-01 02:53 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270348,retry_5m
+2027-01-01 02:53 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133872,retry_5m
+2027-01-01 02:53 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,866,retry_5m
