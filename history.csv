@@ -12094,3 +12094,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2026-12-31 18:36 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,268879,fallback_2m
 2026-12-31 18:36 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133131,fallback_2m
 2026-12-31 18:36 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,108,fallback_2m
+2026-12-31 18:48 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,276,retry_5m
+2026-12-31 18:48 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,616,retry_5m
+2026-12-31 18:48 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270074,retry_5m
+2026-12-31 18:48 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133575,retry_5m
+2026-12-31 18:48 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,870,retry_5m
