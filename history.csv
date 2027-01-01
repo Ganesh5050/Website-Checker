@@ -13068,3 +13068,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-02 04:07 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270102,fallback_2m
 2027-01-02 04:07 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134901,fallback_2m
 2027-01-02 04:07 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,74,fallback_2m
+2027-01-02 04:19 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,281,retry_5m
+2027-01-02 04:19 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,597,retry_5m
+2027-01-02 04:19 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270366,retry_5m
+2027-01-02 04:19 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133918,retry_5m
+2027-01-02 04:19 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,77,retry_5m
