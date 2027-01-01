@@ -12719,3 +12719,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 17:28 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,654,retry_5m
 2027-01-01 17:28 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135560,retry_5m
 2027-01-01 17:28 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,86,retry_5m
+2027-01-01 17:41 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,95,retry_10m
+2027-01-01 17:41 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,483,retry_10m
+2027-01-01 17:41 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136526,retry_10m
+2027-01-01 17:41 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,78,retry_10m
