@@ -12903,3 +12903,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 22:33 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270340,fallback_2m
 2027-01-01 22:33 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135240,fallback_2m
 2027-01-01 22:33 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,71,fallback_2m
+2027-01-01 22:45 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,292,retry_5m
+2027-01-01 22:45 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,363,retry_5m
+2027-01-01 22:45 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270555,retry_5m
+2027-01-01 22:45 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134055,retry_5m
+2027-01-01 22:45 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,80,retry_5m
