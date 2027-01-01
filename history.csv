@@ -12829,3 +12829,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 20:39 IST,IDN,verify_with_source_idn_ktp,ACTIVE,200,2243,fallback_2m
 2027-01-01 20:39 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133331,fallback_2m
 2027-01-01 20:39 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,66,fallback_2m
+2027-01-01 20:48 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,717,retry_5m
+2027-01-01 20:48 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,539,retry_5m
+2027-01-01 20:48 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135571,retry_5m
+2027-01-01 20:48 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,82,retry_5m
