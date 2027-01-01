@@ -12454,3 +12454,9 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 06:41 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269978,fallback_2m
 2027-01-01 06:41 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134699,fallback_2m
 2027-01-01 06:41 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,82,fallback_2m
+2027-01-01 06:53 IST,PHL,verify_with_source_phl_driving_license,INACTIVE,0,133987,retry_5m
+2027-01-01 06:53 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,315,retry_5m
+2027-01-01 06:53 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,610,retry_5m
+2027-01-01 06:53 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270456,retry_5m
+2027-01-01 06:53 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133986,retry_5m
+2027-01-01 06:53 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,80,retry_5m
