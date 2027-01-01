@@ -12614,3 +12614,9 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-01 12:15 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269275,fallback_2m
 2027-01-01 12:15 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134097,fallback_2m
 2027-01-01 12:15 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,75,fallback_2m
+2027-01-01 12:27 IST,PHL,verify_with_source_phl_driving_license,ACTIVE,200,1524,retry_5m
+2027-01-01 12:27 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,278,retry_5m
+2027-01-01 12:27 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,553,retry_5m
+2027-01-01 12:27 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270340,retry_5m
+2027-01-01 12:27 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133831,retry_5m
+2027-01-01 12:27 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,100,retry_5m
