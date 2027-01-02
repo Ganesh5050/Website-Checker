@@ -13308,3 +13308,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-02 12:11 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,273199,fallback_2m
 2027-01-02 12:11 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133248,fallback_2m
 2027-01-02 12:11 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,59,fallback_2m
+2027-01-02 12:24 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,292,retry_5m
+2027-01-02 12:24 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,645,retry_5m
+2027-01-02 12:24 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270640,retry_5m
+2027-01-02 12:24 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,134129,retry_5m
+2027-01-02 12:24 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,70,retry_5m
