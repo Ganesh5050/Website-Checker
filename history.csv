@@ -13128,3 +13128,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-02 06:08 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270857,fallback_2m
 2027-01-02 06:08 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,136149,fallback_2m
 2027-01-02 06:08 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,86,fallback_2m
+2027-01-02 06:20 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,438,retry_5m
+2027-01-02 06:20 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,468,retry_5m
+2027-01-02 06:20 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270321,retry_5m
+2027-01-02 06:20 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133874,retry_5m
+2027-01-02 06:20 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,1076,retry_5m
