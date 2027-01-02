@@ -13233,3 +13233,8 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-02 09:40 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,270012,fallback_2m
 2027-01-02 09:40 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,132856,fallback_2m
 2027-01-02 09:40 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,78,fallback_2m
+2027-01-02 09:53 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,246,retry_5m
+2027-01-02 09:53 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,677,retry_5m
+2027-01-02 09:53 IST,IDN,verify_with_source_idn_ktp,INACTIVE,0,269901,retry_5m
+2027-01-02 09:53 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,133450,retry_5m
+2027-01-02 09:53 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,118,retry_5m
