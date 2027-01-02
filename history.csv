@@ -13357,3 +13357,7 @@ checked_at_ist,country,source_id,status,http_code,latency_ms,retry_stage
 2027-01-02 13:51 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,500,retry_5m
 2027-01-02 13:51 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135399,retry_5m
 2027-01-02 13:51 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,103,retry_5m
+2027-01-02 14:03 IST,PHL,verify_with_source_phl_sec,INACTIVE,403,255,retry_10m
+2027-01-02 14:03 IST,PHL,verify_with_source_phl_nbi,INACTIVE,400,744,retry_10m
+2027-01-02 14:03 IST,IDN,verify_with_source_idn_npwp,INACTIVE,0,135737,retry_10m
+2027-01-02 14:03 IST,IDN,verify_with_source_idn_court_record_check,INACTIVE,403,95,retry_10m
